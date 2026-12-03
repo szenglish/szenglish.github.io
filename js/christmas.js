@@ -70,7 +70,7 @@
         el("header", { class: "block-head" }, [
           el("h2", { class: "label", id: id + "-title", text: title }),
           options.lead ? el("p", { class: "block-lead", text: options.lead }) : null,
-          options.sticker ? el("img", { class: "sticker " + options.sticker.cls, src: options.sticker.src, alt: "", loading: "lazy" }) : null
+          options.sticker ? el("img", { class: "sticker " + options.sticker.cls, src: options.sticker.src, alt: "", loading: "lazy", width: options.sticker.w, height: options.sticker.h }) : null
         ])
       ].concat(children))
     ]);
@@ -247,7 +247,7 @@
     children.push(list);
     return section("booths", "攤位介紹", children, {
       tone: "green", lead: booths.length + " 攤",
-      sticker: { cls: "sticker-wave", src: "assets/images/christmas/mascot-wave.webp" }
+      sticker: { cls: "sticker-wave", src: "assets/images/christmas/mascot-wave.webp", w: "360", h: "602" }
     });
   }
 
