@@ -433,7 +433,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outlin
 .foot { --edge: var(--paper); background: var(--red); color: rgba(255, 240, 222, 0.9); font-size: 15px; }
 .sticker-snowman {
   position: absolute;
-  left: max(var(--gutter), calc(50% - 560px));
+  right: max(var(--gutter), calc(50% - 560px));
   top: clamp(-120px, -10vw, -80px);
   z-index: 1;
   width: clamp(60px, 7vw, 90px);
