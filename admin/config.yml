@@ -170,3 +170,60 @@ collections:
       - { name: category, label: 分類, widget: select, options: [法規, 會議紀錄, 財務報表, 器材部, 表單下載, 其他] }
       - { name: file, label: 檔案, widget: file, hint: 上傳檔案，或貼上雲端硬碟的公開連結。 }
       - { name: order, label: 排序, widget: number, value_type: int, default: 1, hint: 數字小的排前面。 }
+
+  - name: christmas
+    label: 聖誕市集
+    preview_path: christmas.html
+    files:
+      - name: market
+        label: 聖誕市集專頁
+        file: /content/christmas.json
+        fields:
+          - { name: title, label: 活動名稱 }
+          - { name: tagline, label: 英文標語, required: false, hint: 顯示在標題上方，例如 SZAE Christmas Market }
+          - { name: date, label: 活動日期, widget: datetime, format: YYYY/MM/DD, time_format: false }
+          - { name: startTime, label: 開始時間, required: false, hint: 24 小時制，例如 11:00。填了之後頁面會顯示倒數計時。 }
+          - { name: endTime, label: 結束時間, required: false, hint: 例如 16:00 }
+          - { name: place, label: 地點 }
+          - { name: mapUrl, label: 地圖連結, required: false, hint: 在 Google 地圖按「分享」複製連結貼上。 }
+          - { name: cover, label: 主視覺圖片, widget: image, required: false, hint: 活動海報或主視覺，橫式效果最好。 }
+          - { name: intro, label: 活動介紹, widget: text, required: false, hint: 空一行就是新的一段。 }
+          - name: schedule
+            label: 活動流程
+            label_singular: 流程
+            widget: list
+            required: false
+            summary: "{{time}}｜{{title}}"
+            fields:
+              - { name: time, label: 時間, hint: 例如 12:30 }
+              - { name: title, label: 項目 }
+              - { name: desc, label: 說明, widget: text, required: false }
+          - name: booths
+            label: 攤位
+            label_singular: 攤位
+            widget: list
+            required: false
+            summary: "{{name}}｜{{host}}"
+            hint: 拖曳可以調整順序，網站會依序編號。
+            fields:
+              - { name: name, label: 攤位名稱 }
+              - { name: host, label: 負責班級或社團, required: false }
+              - { name: image, label: 攤位照片, widget: image, required: false }
+              - { name: desc, label: 攤位介紹, widget: text, required: false }
+              - { name: menu, label: 品項與價格, widget: text, required: false, hint: 一行寫一項，例如「熱可可 40 元」。 }
+          - name: challenge
+            label: 闖關活動
+            widget: object
+            required: false
+            fields:
+              - { name: intro, label: 闖關說明, widget: text, required: false, hint: 怎麼玩、去哪裡領集章卡等。空一行就是新的一段。 }
+              - name: stations
+                label: 關卡
+                label_singular: 關卡
+                widget: list
+                required: false
+                summary: "{{name}}"
+                fields:
+                  - { name: name, label: 關卡名稱 }
+                  - { name: task, label: 任務內容, widget: text, required: false }
+              - { name: prize, label: 完成獎勵, widget: text, required: false }

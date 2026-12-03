@@ -214,6 +214,54 @@ def share_tags(title, description, url, image, extra=""):
     )
 
 
+def build_christmas():
+    """聖誕市集專頁（christmas.html）的內容，後台「聖誕市集」只有這一份。"""
+    path = CONTENT / "christmas.json"
+    try:
+        entry = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        print(f"略過聖誕市集：{error}", file=sys.stderr)
+        return None
+
+    def text(value):
+        return str(value or "").strip()
+
+    challenge = entry.get("challenge") or {}
+    return {
+        "title": text(entry.get("title")),
+        "tagline": text(entry.get("tagline")),
+        "date": text(entry.get("date")),
+        "startTime": text(entry.get("startTime")),
+        "endTime": text(entry.get("endTime")),
+        "place": text(entry.get("place")),
+        "mapUrl": text(entry.get("mapUrl")),
+        "cover": asset_path(entry.get("cover")),
+        "intro": text(entry.get("intro")),
+        "schedule": [
+            {"time": text(item.get("time")), "title": text(item.get("title")), "desc": text(item.get("desc"))}
+            for item in entry.get("schedule") or [] if text(item.get("title"))
+        ],
+        "booths": [
+            {
+                "name": text(item.get("name")),
+                "host": text(item.get("host")),
+                "image": asset_path(item.get("image")),
+                "desc": text(item.get("desc")),
+                "menu": [line.strip() for line in text(item.get("menu")).splitlines() if line.strip()],
+            }
+            for item in entry.get("booths") or [] if text(item.get("name"))
+        ],
+        "challenge": {
+            "intro": text(challenge.get("intro")),
+            "stations": [
+                {"name": text(item.get("name")), "task": text(item.get("task"))}
+                for item in challenge.get("stations") or [] if text(item.get("name"))
+            ],
+            "prize": text(challenge.get("prize")),
+        },
+    }
+
+
 def build_share_pages(news):
     """每篇文章一個 news/<id>/index.html：內容和 article.html 相同，
     只是 <head> 先寫好標題、摘要和預覽圖，社群網站的爬蟲不用執行 JavaScript 就讀得到。"""
@@ -254,6 +302,7 @@ def main():
         "events": build_events(),
         "members": build_members(),
         "documents": build_documents(),
+        "christmas": build_christmas(),
         "build": build_info(),
     }
     OUTPUT.parent.mkdir(exist_ok=True)
