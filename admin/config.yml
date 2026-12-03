@@ -4,6 +4,9 @@ backend:
   repo: szenglish/szenglish.github.io
   branch: main
 
+# 網站網址：後台的「在網站上檢視」按鈕會用到。
+site_url: https://szenglish.github.io
+
 media_folder: /assets/uploads
 public_folder: /assets/uploads
 
@@ -26,6 +29,8 @@ collections:
     format: json
     create: true
     slug: "{{year}}{{month}}{{day}}"
+    # 編輯文章時可以直接開啟網站上的這篇文章（不公開連結的文章也適用）。
+    preview_path: "news/{{slug}}/"
     identifier_field: title
     summary: "{{date}}｜{{title}}"
     sortable_fields: [date, title]
