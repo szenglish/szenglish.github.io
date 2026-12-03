@@ -197,6 +197,14 @@
 
   function boothRow(booth) {
     var name = el("button", { type: "button", class: "stall-name", text: booth.name });
+    if (booth.truck) {
+      var truck = icon("truck");
+      truck.setAttribute("class", "icon stall-truck");
+      truck.removeAttribute("aria-hidden");
+      truck.setAttribute("role", "img");
+      truck.setAttribute("aria-label", "餐車");
+      name.appendChild(truck);
+    }
     name.addEventListener("click", function () { openViewer(booth); });
 
     var photo = null;
@@ -224,6 +232,7 @@
       el("div", { class: "stall-body" }, [
         name,
         booth.host ? el("p", { class: "stall-host", text: booth.host }) : null,
+        booth.menu.length ? el("p", { class: "stall-menu", text: booth.menu.join("、") }) : null,
         booth.desc ? el("p", { class: "stall-desc", text: booth.desc }) : null,
         links.length ? el("p", { class: "stall-links" }, links) : null
       ]),

@@ -231,6 +231,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outlin
 }
 .stall-name:hover { color: var(--red); text-decoration: underline; text-underline-offset: 4px; }
 .stall-host { color: var(--green); font-size: 15px; }
+.stall-menu { color: var(--ink); font-size: 15px; line-height: 1.6; }
+.stall-name .icon, .stall-truck { width: 18px; height: 18px; margin-left: 6px; vertical-align: -3px; color: var(--red); }
 .stall-desc { color: var(--muted); font-size: 15px; line-height: 1.65; white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .stall-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 2px; font-size: 15px; }
 .find {
