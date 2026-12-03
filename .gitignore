@@ -2,4 +2,6 @@
 data/site.json
 # 文章分享頁（部署時產生）；開頭的 / 表示只忽略最上層的 news/，不影響 content/news/
 /news/
-.claude/
+# Claude 的個人設定不進版控，但專案共用的 skills 要進
+.claude/*
+!.claude/skills/
