@@ -23,7 +23,6 @@
 </head>
 <body>
   <a class="skip" href="#main">跳到主要內容</a>
-  <div class="snowfall" aria-hidden="true"></div>
 
   <header class="top">
     <div class="top-inner">
@@ -37,13 +36,16 @@
   <main id="main">
     <section class="kv" aria-labelledby="title">
       <div class="kv-art" id="kv-art"></div>
-      <div class="intro">
-        <p class="intro-tag" id="tagline"></p>
-        <h1 class="intro-title" id="title">樹人應英聖誕市集</h1>
-        <p class="intro-sub" id="subtitle"></p>
-        <dl class="ticket" id="ticket"></dl>
+      <div class="sr-only">
+        <h1 id="title">樹人應英聖誕市集</h1>
+        <p id="tagline"></p>
+        <p id="subtitle"></p>
       </div>
     </section>
+
+    <div class="band">
+      <ul class="band-list" id="ticket"></ul>
+    </div>
 
     <div id="sections">
       <p class="status" role="status">載入中…</p>

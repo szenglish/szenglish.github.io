@@ -63,12 +63,12 @@
   function section(id, title, children, options) {
     options = options || {};
     return el("section", {
-      class: "block is-" + (options.tone || "snow"), id: id,
+      class: "block is-" + (options.tone || "paper"), id: id,
       "aria-labelledby": id + "-title", "data-label": options.nav || title
     }, [
       el("div", { class: "block-inner" }, [
         el("header", { class: "block-head" }, [
-          el("h2", { id: id + "-title" }, [icon(options.icon || "star"), el("span", { text: title }), icon(options.icon || "star")]),
+          el("h2", { class: "label", id: id + "-title", text: title }),
           options.lead ? el("p", { class: "block-lead", text: options.lead }) : null
         ])
       ].concat(children))
@@ -89,25 +89,22 @@
       }));
     }
 
-    var ticket = document.getElementById("ticket");
-    function item(label, value, extra) {
-      ticket.appendChild(el("div", { class: "ticket-item" }, [el("dt", { text: label }), el("dd", {}, [value].concat(extra || []))]));
-    }
+    var band = document.getElementById("ticket");
     if (day) {
       var weekday = WEEKDAYS[new Date(Date.UTC(day.y, day.m - 1, day.d)).getUTCDay()];
-      item("日期", el("span", { class: "big", text: day.m + "." + pad(day.d) }), [el("span", { class: "small", text: "星期" + weekday })]);
+      var when = day.m + "/" + day.d + "（" + weekday + "）";
+      if (info.startTime) when += " " + info.startTime + (info.endTime ? "–" + info.endTime : "");
+      band.appendChild(el("li", { class: "band-when", text: when }));
     }
-    item("時間", info.startTime
-      ? el("span", { class: "big", text: info.startTime + (info.endTime ? "–" + info.endTime : "") })
-      : el("span", { class: "mid", text: "即將公布" }));
     if (info.place) {
-      item("地點", el("span", { class: "mid", text: info.place }), [
-        el("a", { class: "small map", href: info.mapUrl || MAP_FALLBACK, target: "_blank", rel: "noopener", text: "看地圖 ↗" })
-      ]);
+      band.appendChild(el("li", { class: "band-where" }, [
+        info.place + "　",
+        el("a", { href: info.mapUrl || MAP_FALLBACK, target: "_blank", rel: "noopener", text: "地圖 ↗" })
+      ]));
     }
     if (day) {
-      var box = el("div", { class: "ticket-item is-countdown" });
-      ticket.appendChild(box);
+      var box = el("li", { class: "band-count" });
+      band.appendChild(box);
       startCountdown(box, day, parseTime(info.startTime), parseTime(info.endTime));
     }
   }
@@ -115,27 +112,23 @@
   function startCountdown(box, day, start, end) {
     var opens = taipeiTime(day, start);
     var closes = end ? taipeiTime(day, end) : taipeiTime({ y: day.y, m: day.m, d: day.d + 1 }, null);
-    var label = el("dt", { text: "倒數" });
-    var value = el("dd");
-    box.appendChild(label);
-    box.appendChild(value);
 
     function tick() {
       var now = Date.now();
-      value.textContent = "";
+      box.textContent = "";
       if (now >= closes) {
-        label.textContent = "活動";
-        value.appendChild(el("span", { class: "mid", text: "圓滿落幕，明年見！" }));
+        box.textContent = "今年的市集圓滿落幕，明年見！";
         return false;
       }
       if (now >= opens) {
-        label.textContent = "現在";
-        value.appendChild(el("span", { class: "mid", text: "市集進行中！" }));
+        box.textContent = "市集進行中！";
         return true;
       }
       var s = Math.floor((opens - now) / 1000);
-      value.appendChild(el("span", { class: "big" }, [String(Math.floor(s / 86400)), el("small", { text: " 天" })]));
-      value.appendChild(el("span", { class: "small clock", text: pad(Math.floor(s / 3600) % 24) + ":" + pad(Math.floor(s / 60) % 60) + ":" + pad(s % 60) }));
+      box.appendChild(document.createTextNode("還有 "));
+      box.appendChild(el("b", { text: String(Math.floor(s / 86400)) }));
+      box.appendChild(document.createTextNode(" 天 "));
+      box.appendChild(el("span", { class: "clock", text: pad(Math.floor(s / 3600) % 24) + ":" + pad(Math.floor(s / 60) % 60) + ":" + pad(s % 60) }));
       return true;
     }
 
@@ -181,8 +174,10 @@
     ]);
   }
 
-  function emptyPhoto() {
-    return el("div", { class: "stall-photo is-empty" }, [icon("gift"), el("span", { text: "照片準備中" })]);
+  // 還沒有照片時，用攤位名稱的第一個字當封面。
+  function emptyPhoto(booth) {
+    var first = Array.from(booth.name.replace(/[^\p{L}\p{N}]/gu, ""))[0] || "★";
+    return el("div", { class: "stall-photo is-empty", "aria-hidden": "true" }, [el("span", { text: first })]);
   }
 
   function boothCard(booth) {
@@ -194,10 +189,10 @@
       // 照片載入失敗（例如雲端硬碟沒開放分享）時改回預設圖，放大時也不顯示照片。
       img.addEventListener("error", function () {
         booth.image = "";
-        if (photo.parentNode) photo.parentNode.replaceChild(emptyPhoto(), photo);
+        if (photo.parentNode) photo.parentNode.replaceChild(emptyPhoto(booth), photo);
       });
     } else {
-      photo = emptyPhoto();
+      photo = emptyPhoto(booth);
     }
     return el("li", { class: "stall", "data-group": booth.group }, [
       el("div", { class: "stall-media" }, [photo, el("span", { class: "stall-no", text: String(booth.number) })]),
@@ -243,8 +238,7 @@
     }
     children.push(list);
     return section("booths", "攤位介紹", children, {
-      tone: "green", icon: "candy",
-      lead: "共 " + booths.length + " 個攤位，點照片可以放大，點 IG 看更多。"
+      tone: "green", lead: booths.length + " 攤"
     });
   }
 
@@ -295,7 +289,7 @@
         slots ? "點攤位可以看照片和 IG" : null,
         hasTruck ? el("span", { class: "venue-key" }, [icon("truck"), "＝餐車"]) : null
       ])
-    ], { nav: "配置圖", icon: "star", lead: "沿著林蔭大道，從舞台一路逛到入口。" });
+    ], { nav: "配置圖", tone: "paper" });
   }
 
   function renderSchedule(items) {
@@ -344,7 +338,7 @@
         })),
         year.link ? el("p", { class: "gallery-more" }, [el("a", { class: "button", href: year.link, text: "看 " + (year.year || "") + " 活動報導 →" })]) : null
       ]);
-    }), { icon: "heart", lead: "一起回味過去 " + memories.length + " 年在林蔭大道的聖誕市集。" });
+    }), { tone: "paper" });
   }
 
   function renderNav(sections) {
