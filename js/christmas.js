@@ -69,7 +69,8 @@
       el("div", { class: "block-inner" }, [
         el("header", { class: "block-head" }, [
           el("h2", { class: "label", id: id + "-title", text: title }),
-          options.lead ? el("p", { class: "block-lead", text: options.lead }) : null
+          options.lead ? el("p", { class: "block-lead", text: options.lead }) : null,
+          options.sticker ? el("img", { class: "sticker " + options.sticker.cls, src: options.sticker.src, alt: "", loading: "lazy" }) : null
         ])
       ].concat(children))
     ]);
@@ -83,52 +84,59 @@
     document.getElementById("tagline").textContent = info.tagline || "";
     document.getElementById("subtitle").textContent = info.subtitle || "";
 
-    if (info.cover) {
-      document.getElementById("kv-art").appendChild(el("img", {
-        src: info.cover, alt: (info.title || "聖誕市集") + " 主視覺", width: "2000", height: "1125"
-      }));
-    }
-
     var band = document.getElementById("ticket");
     if (day) {
       var weekday = WEEKDAYS[new Date(Date.UTC(day.y, day.m - 1, day.d)).getUTCDay()];
-      var when = day.m + "/" + day.d + "（" + weekday + "）";
-      if (info.startTime) when += " " + info.startTime + (info.endTime ? "–" + info.endTime : "");
-      band.appendChild(el("li", { class: "band-when", text: when }));
+      var hours = info.startTime ? info.startTime + (info.endTime ? "–" + info.endTime : "") : "";
+      band.appendChild(card("band-date", "DATE", day.m + "/" + day.d, "週" + weekday + (hours ? "\n" + hours : "")));
     }
     if (info.place) {
-      band.appendChild(el("li", { class: "band-where" }, [
-        info.place + "　",
-        el("a", { href: info.mapUrl || MAP_FALLBACK, target: "_blank", rel: "noopener", text: "地圖 ↗" })
-      ]));
+      var parts = info.place.trim().split(/\s+/);
+      var main = parts.pop();
+      var place = card("band-place", "PLACE", main, parts.join(" "));
+      place.appendChild(el("a", { class: "band-map", href: info.mapUrl || MAP_FALLBACK, target: "_blank", rel: "noopener", text: "看地圖 ↗" }));
+      band.appendChild(place);
     }
     if (day) {
-      var box = el("li", { class: "band-count" });
-      band.appendChild(box);
+      var count = card("band-count", "COUNTDOWN");
+      var box = el("div", { class: "tiles", "aria-live": "off" });
+      count.appendChild(box);
+      band.appendChild(count);
       startCountdown(box, day, parseTime(info.startTime), parseTime(info.endTime));
     }
+  }
+
+  function card(cls, tag, big, small) {
+    var kids = [el("span", { class: "band-tag", text: tag })];
+    if (big) kids.push(el("strong", { class: "band-big", text: big }));
+    if (small) kids.push(el("span", { class: "band-small", text: small }));
+    return el("li", { class: "band-card " + cls }, kids);
   }
 
   function startCountdown(box, day, start, end) {
     var opens = taipeiTime(day, start);
     var closes = end ? taipeiTime(day, end) : taipeiTime({ y: day.y, m: day.m, d: day.d + 1 }, null);
+    var units = [["天", 86400, 1e9], ["時", 3600, 24], ["分", 60, 60], ["秒", 1, 60]];
 
     function tick() {
       var now = Date.now();
       box.textContent = "";
       if (now >= closes) {
-        box.textContent = "今年的市集圓滿落幕，明年見！";
+        box.appendChild(el("p", { class: "tiles-note", text: "今年的市集圓滿落幕，明年見！" }));
         return false;
       }
       if (now >= opens) {
-        box.textContent = "市集進行中！";
+        box.appendChild(el("p", { class: "tiles-note", text: "市集進行中，快來林蔭大道！" }));
         return true;
       }
       var s = Math.floor((opens - now) / 1000);
-      box.appendChild(document.createTextNode("還有 "));
-      box.appendChild(el("b", { text: String(Math.floor(s / 86400)) }));
-      box.appendChild(document.createTextNode(" 天 "));
-      box.appendChild(el("span", { class: "clock", text: pad(Math.floor(s / 3600) % 24) + ":" + pad(Math.floor(s / 60) % 60) + ":" + pad(s % 60) }));
+      units.forEach(function (u) {
+        var v = Math.floor(s / u[1]) % u[2];
+        box.appendChild(el("span", { class: "tile" }, [
+          el("b", { text: u[1] === 86400 ? String(v) : pad(v) }),
+          el("small", { text: u[0] })
+        ]));
+      });
       return true;
     }
 
@@ -238,7 +246,8 @@
     }
     children.push(list);
     return section("booths", "攤位介紹", children, {
-      tone: "green", lead: booths.length + " 攤"
+      tone: "green", lead: booths.length + " 攤",
+      sticker: { cls: "sticker-wave", src: "assets/images/christmas/mascot-wave.webp" }
     });
   }
 
