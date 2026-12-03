@@ -214,6 +214,28 @@ def share_tags(title, description, url, image, extra=""):
     )
 
 
+def instagram_link(value):
+    """後台可以填 @帳號、帳號或完整網址，統一成網址和顯示用的 @帳號。"""
+    value = str(value or "").strip()
+    if not value:
+        return None
+    match = re.search(r"instagram\.com/([A-Za-z0-9._]+)", value)
+    handle = match.group(1) if match else value.lstrip("@").strip("/")
+    if not re.fullmatch(r"[A-Za-z0-9._]{1,30}", handle):
+        print(f"聖誕市集：看不懂的 IG 帳號「{value}」，已略過", file=sys.stderr)
+        return None
+    return {"url": f"https://www.instagram.com/{handle}/", "handle": "@" + handle}
+
+
+def spot_number(value):
+    """配置圖位置：正整數才算，其他當作沒填。"""
+    try:
+        number = int(value)
+    except (TypeError, ValueError):
+        return None
+    return number if number > 0 else None
+
+
 def build_christmas():
     """聖誕市集專頁（christmas.html）的內容，後台「聖誕市集」只有這一份。"""
     path = CONTENT / "christmas.json"
@@ -230,6 +252,7 @@ def build_christmas():
     return {
         "title": text(entry.get("title")),
         "tagline": text(entry.get("tagline")),
+        "subtitle": text(entry.get("subtitle")),
         "date": text(entry.get("date")),
         "startTime": text(entry.get("startTime")),
         "endTime": text(entry.get("endTime")),
@@ -247,6 +270,9 @@ def build_christmas():
                 "group": text(item.get("group")) or "市集攤商",
                 "host": text(item.get("host")),
                 "image": asset_path(item.get("image")),
+                "instagram": instagram_link(item.get("instagram")),
+                "spot": spot_number(item.get("spot")),
+                "truck": item.get("truck") is True,
                 "desc": text(item.get("desc")),
                 "menu": [line.strip() for line in text(item.get("menu")).splitlines() if line.strip()],
             }

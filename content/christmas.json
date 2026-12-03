@@ -1,12 +1,13 @@
 {
-  "title": "2026 繽紛聖誕市集",
-  "tagline": "SZAE Christmas Market",
+  "title": "樹人應英聖誕市集",
+  "tagline": "綻放耶誕・點亮校園",
+  "subtitle": "美食市集・耶誕摸彩・音樂派對",
   "date": "2026/12/23",
-  "startTime": "",
-  "endTime": "",
+  "startTime": "12:00",
+  "endTime": "16:00",
   "place": "樹人醫專 林蔭大道",
   "mapUrl": "",
-  "cover": "/assets/uploads/DSC04692.webp",
+  "cover": "/assets/uploads/christmas-2026-kv.webp",
   "intro": "",
   "schedule": [],
   "booths": [
@@ -15,6 +16,9 @@
       "group": "市集攤商",
       "host": "",
       "image": "",
+      "instagram": "",
+      "spot": null,
+      "truck": false,
       "desc": "",
       "menu": ""
     },
@@ -23,6 +27,9 @@
       "group": "市集攤商",
       "host": "",
       "image": "",
+      "instagram": "",
+      "spot": null,
+      "truck": false,
       "desc": "",
       "menu": ""
     },
@@ -31,6 +38,9 @@
       "group": "市集攤商",
       "host": "",
       "image": "",
+      "instagram": "",
+      "spot": null,
+      "truck": false,
       "desc": "",
       "menu": ""
     },
@@ -39,6 +49,9 @@
       "group": "市集攤商",
       "host": "",
       "image": "",
+      "instagram": "",
+      "spot": null,
+      "truck": false,
       "desc": "",
       "menu": ""
     },
@@ -47,6 +60,9 @@
       "group": "市集攤商",
       "host": "",
       "image": "",
+      "instagram": "",
+      "spot": null,
+      "truck": false,
       "desc": "",
       "menu": ""
     },
@@ -55,6 +71,9 @@
       "group": "市集攤商",
       "host": "",
       "image": "",
+      "instagram": "",
+      "spot": null,
+      "truck": false,
       "desc": "",
       "menu": ""
     },
@@ -63,6 +82,9 @@
       "group": "市集攤商",
       "host": "",
       "image": "",
+      "instagram": "",
+      "spot": null,
+      "truck": false,
       "desc": "",
       "menu": ""
     },
@@ -71,6 +93,9 @@
       "group": "市集攤商",
       "host": "",
       "image": "",
+      "instagram": "",
+      "spot": null,
+      "truck": false,
       "desc": "",
       "menu": ""
     },
@@ -79,6 +104,9 @@
       "group": "市集攤商",
       "host": "",
       "image": "",
+      "instagram": "",
+      "spot": null,
+      "truck": false,
       "desc": "",
       "menu": ""
     },
@@ -87,6 +115,9 @@
       "group": "市集攤商",
       "host": "",
       "image": "",
+      "instagram": "",
+      "spot": null,
+      "truck": false,
       "desc": "",
       "menu": ""
     },
@@ -95,6 +126,9 @@
       "group": "市集攤商",
       "host": "",
       "image": "",
+      "instagram": "",
+      "spot": null,
+      "truck": false,
       "desc": "",
       "menu": ""
     },
@@ -103,6 +137,9 @@
       "group": "市集攤商",
       "host": "",
       "image": "",
+      "instagram": "",
+      "spot": null,
+      "truck": false,
       "desc": "",
       "menu": ""
     },
@@ -111,6 +148,9 @@
       "group": "市集攤商",
       "host": "",
       "image": "",
+      "instagram": "",
+      "spot": null,
+      "truck": false,
       "desc": "",
       "menu": ""
     },
@@ -119,6 +159,9 @@
       "group": "市集攤商",
       "host": "",
       "image": "",
+      "instagram": "",
+      "spot": null,
+      "truck": false,
       "desc": "",
       "menu": ""
     },
@@ -127,6 +170,9 @@
       "group": "市集攤商",
       "host": "",
       "image": "",
+      "instagram": "",
+      "spot": null,
+      "truck": false,
       "desc": "",
       "menu": ""
     },
@@ -135,6 +181,9 @@
       "group": "市集攤商",
       "host": "",
       "image": "",
+      "instagram": "",
+      "spot": null,
+      "truck": false,
       "desc": "",
       "menu": ""
     },
@@ -143,6 +192,9 @@
       "group": "市集攤商",
       "host": "",
       "image": "",
+      "instagram": "",
+      "spot": null,
+      "truck": false,
       "desc": "",
       "menu": ""
     },
@@ -151,6 +203,9 @@
       "group": "市集攤商",
       "host": "",
       "image": "",
+      "instagram": "",
+      "spot": null,
+      "truck": false,
       "desc": "",
       "menu": ""
     },
@@ -159,6 +214,9 @@
       "group": "市集攤商",
       "host": "",
       "image": "",
+      "instagram": "",
+      "spot": null,
+      "truck": false,
       "desc": "",
       "menu": ""
     },
@@ -167,6 +225,9 @@
       "group": "校內攤位",
       "host": "",
       "image": "",
+      "instagram": "",
+      "spot": null,
+      "truck": false,
       "desc": "",
       "menu": ""
     },
@@ -175,6 +236,9 @@
       "group": "校內攤位",
       "host": "",
       "image": "",
+      "instagram": "",
+      "spot": null,
+      "truck": false,
       "desc": "",
       "menu": ""
     },
@@ -183,6 +247,9 @@
       "group": "校內攤位",
       "host": "",
       "image": "",
+      "instagram": "",
+      "spot": null,
+      "truck": false,
       "desc": "",
       "menu": ""
     },
@@ -191,6 +258,9 @@
       "group": "校內攤位",
       "host": "",
       "image": "",
+      "instagram": "",
+      "spot": null,
+      "truck": false,
       "desc": "",
       "menu": ""
     },
@@ -199,6 +269,9 @@
       "group": "校內攤位",
       "host": "",
       "image": "",
+      "instagram": "",
+      "spot": null,
+      "truck": false,
       "desc": "",
       "menu": ""
     }

@@ -3,6 +3,7 @@
 (function () {
   var WEEKDAYS = ["日", "一", "二", "三", "四", "五", "六"];
   var MAP_FALLBACK = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("樹人醫護管理專科學校");
+  var SVG_NS = "http://www.w3.org/2000/svg";
 
   function el(tag, props, children) {
     var node = document.createElement(tag);
@@ -15,6 +16,24 @@
       if (child) node.appendChild(typeof child === "string" ? document.createTextNode(child) : child);
     });
     return node;
+  }
+
+  // 固定的裝飾圖示（不含後台內容）。
+  function icon(name) {
+    var paths = {
+      star: '<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/>',
+      candy: '<path d="M8.5 8.5a5 5 0 1 1 7 7 5 5 0 0 1-7-7z"/><path d="M8.5 8.5L4 4.5 3 9l3 .8M15.5 15.5l4.5 4-1-4.5-3-.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+      heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
+      ig: '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2"/>',
+      truck: '<path d="M2 6h11v9H2zM13 9h4.5l3.5 3.5V15h-8z"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+      gift: '<rect x="3" y="9" width="18" height="12" rx="2"/><rect x="2" y="6" width="20" height="4" rx="1.5"/><path d="M12 6v15" stroke="#fff" stroke-width="2"/><path d="M12 6c-2-4-6-3-5 0M12 6c2-4 6-3 5 0" fill="none" stroke="currentColor" stroke-width="1.8"/>'
+    };
+    var svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("class", "icon icon-" + name);
+    svg.innerHTML = paths[name];
+    return svg;
   }
 
   // 空一行是新的一段，段落裡的換行保留。
@@ -41,86 +60,55 @@
     return Date.UTC(day.y, day.m - 1, day.d, (time ? time.h : 0) - 8, time ? time.min : 0);
   }
 
-  function section(id, eyebrow, title, children, options) {
+  function section(id, title, children, options) {
     options = options || {};
     return el("section", {
-      class: "block" + (options.tone ? " is-" + options.tone : ""), id: id,
+      class: "block is-" + (options.tone || "snow"), id: id,
       "aria-labelledby": id + "-title", "data-label": options.nav || title
     }, [
       el("div", { class: "block-inner" }, [
         el("header", { class: "block-head" }, [
-          el("p", { class: "eyebrow", text: eyebrow }),
-          el("h2", { id: id + "-title", text: title }),
+          el("h2", { id: id + "-title" }, [icon(options.icon || "star"), el("span", { text: title }), icon(options.icon || "star")]),
           options.lead ? el("p", { class: "block-lead", text: options.lead }) : null
         ])
       ].concat(children))
     ]);
   }
 
-  // 主視覺上方的燈串：燈泡沿著 SVG 曲線排列。
-  function hangLights() {
-    var path = document.querySelector(".lights path");
-    var box = document.getElementById("hero-bulbs");
-    if (!path || !path.getTotalLength) return;
-    var total = path.getTotalLength();
-    var count = window.innerWidth < 640 ? 12 : 24;
-    var colors = ["red", "gold", "green", "cream"];
-    for (var i = 0; i < count; i++) {
-      var point = path.getPointAtLength(total * (i + 0.5) / count);
-      var bulb = el("span", { class: "bulb is-" + colors[i % colors.length] });
-      bulb.style.left = (point.x / 1200 * 100) + "%";
-      bulb.style.top = (point.y / 90 * 100) + "%";
-      bulb.style.animationDelay = (i % 5) * 0.4 + "s";
-      box.appendChild(bulb);
-    }
-  }
-
-  function renderHero(info) {
-    if (info.tagline) document.getElementById("hero-tag").textContent = info.tagline;
+  function renderIntro(info, day) {
     if (info.title) {
-      document.getElementById("hero-title").textContent = info.title;
+      document.getElementById("title").textContent = info.title;
       document.title = info.title + "｜應用英語科學會";
     }
-    var hero = document.getElementById("hero");
+    document.getElementById("tagline").textContent = info.tagline || "";
+    document.getElementById("subtitle").textContent = info.subtitle || "";
+
     if (info.cover) {
-      hero.style.backgroundImage = "url('" + encodeURI(info.cover) + "')";
-      hero.classList.add("has-photo");
+      document.getElementById("kv-art").appendChild(el("img", {
+        src: info.cover, alt: (info.title || "聖誕市集") + " 主視覺", width: "1866", height: "1042"
+      }));
     }
-    var highlights = [];
-    if (info.booths.length) highlights.push(info.booths.length + " 個攤位");
-    if (info.schedule.length) highlights.push("舞台活動");
-    if (info.challenge.stations.length) highlights.push("闖關集章");
-    document.getElementById("hero-sub").textContent = highlights.join("　·　");
-    hangLights();
-  }
 
-  function infoItem(label, value, extra) {
-    return el("div", { class: "info-item" }, [
-      el("dt", { text: label }),
-      el("dd", {}, [value].concat(extra || []))
-    ]);
-  }
-
-  function renderInfo(info, day) {
-    var box = document.getElementById("info");
+    var ticket = document.getElementById("ticket");
+    function item(label, value, extra) {
+      ticket.appendChild(el("div", { class: "ticket-item" }, [el("dt", { text: label }), el("dd", {}, [value].concat(extra || []))]));
+    }
     if (day) {
       var weekday = WEEKDAYS[new Date(Date.UTC(day.y, day.m - 1, day.d)).getUTCDay()];
-      box.appendChild(infoItem("日期", el("span", { class: "info-big", text: day.m + "." + pad(day.d) }), [
-        el("span", { class: "info-small", text: day.y + "（" + weekday + "）" })
-      ]));
+      item("日期", el("span", { class: "big", text: day.m + "." + pad(day.d) }), [el("span", { class: "small", text: "星期" + weekday })]);
     }
-    box.appendChild(infoItem("時間", info.startTime
-      ? el("span", { class: "info-big", text: info.startTime + (info.endTime ? "–" + info.endTime : "") })
-      : el("span", { class: "info-soon", text: "即將公布" })));
+    item("時間", info.startTime
+      ? el("span", { class: "big", text: info.startTime + (info.endTime ? "–" + info.endTime : "") })
+      : el("span", { class: "mid", text: "即將公布" }));
     if (info.place) {
-      box.appendChild(infoItem("地點", el("span", { class: "info-place", text: info.place }), [
-        el("a", { class: "info-link", href: info.mapUrl || MAP_FALLBACK, target: "_blank", rel: "noopener", text: "查看地圖 ↗" })
-      ]));
+      item("地點", el("span", { class: "mid", text: info.place }), [
+        el("a", { class: "small map", href: info.mapUrl || MAP_FALLBACK, target: "_blank", rel: "noopener", text: "看地圖 ↗" })
+      ]);
     }
     if (day) {
-      var cd = el("div", { class: "info-item is-countdown" });
-      box.appendChild(cd);
-      startCountdown(cd, day, parseTime(info.startTime), parseTime(info.endTime));
+      var box = el("div", { class: "ticket-item is-countdown" });
+      ticket.appendChild(box);
+      startCountdown(box, day, parseTime(info.startTime), parseTime(info.endTime));
     }
   }
 
@@ -137,17 +125,17 @@
       value.textContent = "";
       if (now >= closes) {
         label.textContent = "活動";
-        value.appendChild(el("span", { class: "info-place", text: "圓滿落幕，明年見！" }));
+        value.appendChild(el("span", { class: "mid", text: "圓滿落幕，明年見！" }));
         return false;
       }
       if (now >= opens) {
         label.textContent = "現在";
-        value.appendChild(el("span", { class: "info-live", text: "市集進行中" }));
+        value.appendChild(el("span", { class: "mid", text: "市集進行中！" }));
         return true;
       }
       var s = Math.floor((opens - now) / 1000);
-      value.appendChild(el("span", { class: "info-big" }, [String(Math.floor(s / 86400)), el("small", { text: " 天" })]));
-      value.appendChild(el("span", { class: "info-small is-clock", text: pad(Math.floor(s / 3600) % 24) + ":" + pad(Math.floor(s / 60) % 60) + ":" + pad(s % 60) }));
+      value.appendChild(el("span", { class: "big" }, [String(Math.floor(s / 86400)), el("small", { text: " 天" })]));
+      value.appendChild(el("span", { class: "small clock", text: pad(Math.floor(s / 3600) % 24) + ":" + pad(Math.floor(s / 60) % 60) + ":" + pad(s % 60) }));
       return true;
     }
 
@@ -156,44 +144,75 @@
     }
   }
 
-  function renderIntro(info) {
+  function renderAbout(info) {
     if (!info.intro) return null;
-    return section("about", "Welcome", "活動介紹", [el("div", { class: "prose" }, paragraphs(info.intro))]);
+    return section("about", "活動介紹", [el("div", { class: "prose" }, paragraphs(info.intro))], { icon: "heart" });
   }
 
-  // 有照片的攤位顯示照片，沒照片的只有編號和名稱。
+  // 照片放大檢視
+  var viewer = document.getElementById("viewer");
+  function openViewer(booth) {
+    var img = document.getElementById("viewer-img");
+    img.hidden = !booth.image;
+    if (booth.image) {
+      img.src = booth.image;
+      img.alt = booth.name + " 攤位照片";
+    }
+    document.getElementById("viewer-no").textContent = "No." + booth.number + "｜" + booth.group;
+    document.getElementById("viewer-name").textContent = booth.name;
+    var ig = document.getElementById("viewer-ig");
+    ig.hidden = !booth.instagram;
+    ig.textContent = "";
+    if (booth.instagram) {
+      ig.href = booth.instagram.url;
+      ig.appendChild(icon("ig"));
+      ig.appendChild(document.createTextNode(booth.instagram.handle));
+    }
+    if (viewer.showModal) viewer.showModal();
+    else if (booth.image) window.open(booth.image, "_blank");
+  }
+  viewer.addEventListener("click", function (event) {
+    if (event.target === viewer) viewer.close();
+  });
+
+  function igButton(instagram) {
+    return el("a", { class: "ig", href: instagram.url, target: "_blank", rel: "noopener", "aria-label": "Instagram " + instagram.handle }, [
+      icon("ig"), el("span", { text: instagram.handle })
+    ]);
+  }
+
   function boothCard(booth) {
-    var details = [
-      el("h3", { class: "stall-name", text: booth.name }),
-      booth.host ? el("p", { class: "stall-host", text: booth.host }) : null,
-      booth.desc ? el("p", { class: "stall-desc", text: booth.desc }) : null,
-      booth.menu.length ? el("ul", { class: "stall-menu" }, booth.menu.map(function (line) {
-        return el("li", { text: line });
-      })) : null
-    ];
-    return el("li", { class: "stall" + (booth.image ? " has-photo" : ""), "data-group": booth.group }, [
-      booth.image ? el("div", { class: "stall-photo" }, [el("img", { src: booth.image, alt: "", loading: "lazy" })]) : null,
-      el("div", { class: "stall-tag" }, [
-        el("span", { class: "stall-no", text: "No." + pad(booth.number) }),
-        el("span", { class: "stall-group", text: booth.group })
-      ]),
-      el("div", { class: "stall-body" }, details)
+    var photo;
+    if (booth.image) {
+      photo = el("button", { type: "button", class: "stall-photo", "aria-label": "放大 " + booth.name + " 的照片" }, [
+        el("img", { src: booth.image, alt: "", loading: "lazy" })
+      ]);
+      photo.addEventListener("click", function () { openViewer(booth); });
+    } else {
+      photo = el("div", { class: "stall-photo is-empty" }, [icon("gift"), el("span", { text: "照片準備中" })]);
+    }
+    return el("li", { class: "stall", "data-group": booth.group }, [
+      el("div", { class: "stall-media" }, [photo, el("span", { class: "stall-no", text: String(booth.number) })]),
+      el("div", { class: "stall-body" }, [
+        el("p", { class: "stall-group", text: booth.group }),
+        el("h3", { class: "stall-name", text: booth.name }),
+        booth.host ? el("p", { class: "stall-host", text: booth.host }) : null,
+        booth.desc ? el("p", { class: "stall-desc", text: booth.desc }) : null,
+        booth.menu.length ? el("ul", { class: "stall-menu" }, booth.menu.map(function (line) { return el("li", { text: line }); })) : null,
+        booth.instagram ? igButton(booth.instagram) : null
+      ])
     ]);
   }
 
   function renderBooths(booths) {
     if (!booths.length) {
-      return section("booths", "Stalls", "攤位介紹", [el("p", { class: "soon", text: "攤位名單即將公布，敬請期待！" })], { tone: "cream" });
+      return section("booths", "攤位介紹", [el("p", { class: "soon", text: "攤位名單即將公布，敬請期待！" })], { tone: "green", icon: "candy" });
     }
-    booths.forEach(function (booth, index) { booth.number = index + 1; });
     var groups = [];
-    booths.forEach(function (booth) {
-      if (groups.indexOf(booth.group) < 0) groups.push(booth.group);
-    });
+    booths.forEach(function (booth) { if (groups.indexOf(booth.group) < 0) groups.push(booth.group); });
 
     var list = el("ol", { class: "stalls" }, booths.map(boothCard));
     var children = [];
-    // 分區超過一個時，提供篩選按鈕。
     if (groups.length > 1) {
       var buttons = [];
       var filters = el("div", { class: "filters", role: "group", "aria-label": "依分區篩選攤位" });
@@ -215,15 +234,65 @@
       children.push(filters);
     }
     children.push(list);
-    return section("booths", "Stalls", "攤位介紹", children, {
-      tone: "cream",
-      lead: "今年共有 " + booths.length + " 個攤位，從林蔭大道一路逛到底。"
+    return section("booths", "攤位介紹", children, {
+      tone: "green", icon: "candy",
+      lead: "共 " + booths.length + " 個攤位，點照片可以放大，點 IG 看更多。"
     });
+  }
+
+  // 攤位配置圖：場地固定的地標寫在這裡，攤位依後台的「配置圖位置」排進中間那一排。
+  function renderMap(booths) {
+    if (!booths.length) return null;
+    var placed = booths.filter(function (b) { return b.spot; });
+    var slots = placed.length ? Math.max.apply(null, placed.map(function (b) { return b.spot; })) : 0;
+    var bySpot = {};
+    placed.forEach(function (b) { bySpot[b.spot] = b; });
+
+    var row = el("ol", { class: "v-row", "aria-label": "攤位，從舞台到入口" });
+    for (var spot = 1; spot <= slots; spot++) {
+      var booth = bySpot[spot];
+      if (!booth) {
+        row.appendChild(el("li", { class: "v-cell is-empty", "aria-hidden": "true" }));
+        continue;
+      }
+      var cell = el("button", { type: "button", class: "v-stall", title: booth.name, "aria-label": "No." + booth.number + " " + booth.name }, [
+        el("span", { class: "v-no", text: pad(booth.number) }),
+        el("span", { class: "v-name", text: booth.name }),
+        booth.truck ? icon("truck") : null
+      ]);
+      cell.addEventListener("click", openViewer.bind(null, booth));
+      row.appendChild(el("li", { class: "v-cell" }, [cell]));
+    }
+    if (!slots) row.appendChild(el("li", { class: "v-cell is-soon", text: "攤位位置即將公布" }));
+
+    function zone(cls, text, extra) {
+      return el("div", { class: "v-zone " + cls }, [el("span", { text: text })].concat(extra || []));
+    }
+    var venue = el("div", { class: "venue" }, [
+      zone("v-g", "往G棟"),
+      zone("v-bush", "樹叢區（往操場）"),
+      zone("v-stage", "舞台"),
+      zone("v-aud", "觀眾席"),
+      row,
+      zone("v-desk", "服務台"),
+      zone("v-gate", "入口"),
+      zone("v-park", "往停車場"),
+      zone("v-lawn", "草皮區（近C棟）", [el("span", { class: "v-ctrl", text: "控台" })]),
+      zone("v-p", "P 管制區域")
+    ]);
+    var hasTruck = placed.some(function (b) { return b.truck; });
+    return section("map", "攤位配置圖", [
+      el("div", { class: "venue-wrap" }, [venue]),
+      el("p", { class: "venue-note" }, [
+        slots ? "點攤位可以看照片和 IG" : null,
+        hasTruck ? el("span", { class: "venue-key" }, [icon("truck"), "＝餐車"]) : null
+      ])
+    ], { nav: "配置圖", icon: "star", lead: "沿著林蔭大道，從舞台一路逛到入口。" });
   }
 
   function renderSchedule(items) {
     if (!items.length) return null;
-    return section("schedule", "What's on", "活動流程", [
+    return section("schedule", "活動流程", [
       el("ol", { class: "agenda" }, items.map(function (item) {
         return el("li", { class: "agenda-item" }, [
           el("span", { class: "agenda-time", text: item.time }),
@@ -246,12 +315,11 @@
       })));
     }
     if (challenge.prize) {
-      children.push(el("div", { class: "prize" }, [
-        el("p", { class: "prize-label", text: "集滿可以獲得" }),
-        el("div", {}, paragraphs(challenge.prize))
-      ]));
+      children.push(el("div", { class: "prize" }, [icon("gift"), el("div", {}, [
+        el("p", { class: "prize-label", text: "集滿可以獲得" })
+      ].concat(paragraphs(challenge.prize)))]));
     }
-    return section("challenge", "Stamp rally", "闖關集章", children, { tone: "green" });
+    return section("challenge", "闖關集章", children, { tone: "red" });
   }
 
   function renderGallery(info) {
@@ -262,7 +330,7 @@
     if (info.recapLink) {
       children.push(el("p", { class: "gallery-more" }, [el("a", { class: "button", href: info.recapLink, text: "看去年的活動報導 →" })]));
     }
-    return section("memories", "Last year", "去年的市集", children, { nav: "往年回顧" });
+    return section("memories", "去年的市集", children, { nav: "往年回顧", icon: "heart" });
   }
 
   function renderNav(sections) {
@@ -279,11 +347,11 @@
     info.challenge = info.challenge || { stations: [] };
     var target = document.getElementById("sections");
     target.textContent = "";
-    var day = parseDate(info.date);
-    renderHero(info);
-    renderInfo(info, day);
+    renderIntro(info, parseDate(info.date));
+    info.booths.forEach(function (booth, index) { booth.number = index + 1; });
     var sections = [
-      renderIntro(info),
+      renderAbout(info),
+      renderMap(info.booths),
       renderBooths(info.booths),
       renderSchedule(info.schedule),
       renderChallenge(info.challenge),

@@ -180,13 +180,14 @@ collections:
         file: /content/christmas.json
         fields:
           - { name: title, label: 活動名稱 }
-          - { name: tagline, label: 英文標語, required: false, hint: 顯示在標題上方，例如 SZAE Christmas Market }
+          - { name: tagline, label: 標語, required: false, hint: 例如 綻放耶誕・點亮校園 }
+          - { name: subtitle, label: 活動亮點, required: false, hint: 例如 美食市集・耶誕摸彩・音樂派對 }
           - { name: date, label: 活動日期, widget: datetime, format: YYYY/MM/DD, time_format: false }
           - { name: startTime, label: 開始時間, required: false, hint: 24 小時制，例如 11:00。填了之後頁面會顯示倒數計時。 }
           - { name: endTime, label: 結束時間, required: false, hint: 例如 16:00 }
           - { name: place, label: 地點 }
           - { name: mapUrl, label: 地圖連結, required: false, hint: 在 Google 地圖按「分享」複製連結貼上。 }
-          - { name: cover, label: 主視覺圖片, widget: image, required: false, hint: 頁面最上方的大圖，請用橫式照片。 }
+          - { name: cover, label: 主視覺圖片, widget: image, required: false, hint: 頁面最上方的大圖，放活動主視覺（橫式 16:9）。 }
           - { name: intro, label: 活動介紹, widget: text, required: false, hint: 空一行就是新的一段。 }
           - name: schedule
             label: 活動流程
@@ -214,7 +215,16 @@ collections:
                 options: [市集攤商, 校內攤位]
                 hint: 網站會依分區分開列出。
               - { name: host, label: 負責班級或社團, required: false }
-              - { name: image, label: 攤位照片, widget: image, required: false }
+              - { name: image, label: 攤位照片, widget: image, required: false, hint: 建議用正方形照片，網頁上點照片可以放大。 }
+              - { name: instagram, label: Instagram, required: false, hint: 貼攤位的 IG 帳號（例如 @mumu_dango）或 IG 網址。 }
+              - name: spot
+                label: 配置圖位置
+                widget: number
+                value_type: int
+                min: 1
+                required: false
+                hint: 在攤位配置圖上是第幾格，從舞台那一端數起（1 = 最靠近舞台）。留空就不會出現在配置圖上。
+              - { name: truck, label: 餐車, widget: boolean, default: false, required: false, hint: 是餐車的話打開，配置圖上會顯示小貨車圖示。 }
               - { name: desc, label: 攤位介紹, widget: text, required: false }
               - { name: menu, label: 品項與價格, widget: text, required: false, hint: 一行寫一項，例如「熱可可 40 元」。 }
           - name: challenge
