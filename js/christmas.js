@@ -181,15 +181,23 @@
     ]);
   }
 
+  function emptyPhoto() {
+    return el("div", { class: "stall-photo is-empty" }, [icon("gift"), el("span", { text: "照片準備中" })]);
+  }
+
   function boothCard(booth) {
     var photo;
     if (booth.image) {
-      photo = el("button", { type: "button", class: "stall-photo", "aria-label": "放大 " + booth.name + " 的照片" }, [
-        el("img", { src: booth.image, alt: "", loading: "lazy" })
-      ]);
+      var img = el("img", { src: booth.image, alt: "", loading: "lazy" });
+      photo = el("button", { type: "button", class: "stall-photo", "aria-label": "放大 " + booth.name + " 的照片" }, [img]);
       photo.addEventListener("click", function () { openViewer(booth); });
+      // 照片載入失敗（例如雲端硬碟沒開放分享）時改回預設圖，放大時也不顯示照片。
+      img.addEventListener("error", function () {
+        booth.image = "";
+        if (photo.parentNode) photo.parentNode.replaceChild(emptyPhoto(), photo);
+      });
     } else {
-      photo = el("div", { class: "stall-photo is-empty" }, [icon("gift"), el("span", { text: "照片準備中" })]);
+      photo = emptyPhoto();
     }
     return el("li", { class: "stall", "data-group": booth.group }, [
       el("div", { class: "stall-media" }, [photo, el("span", { class: "stall-no", text: String(booth.number) })]),

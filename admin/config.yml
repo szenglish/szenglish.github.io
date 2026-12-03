@@ -215,7 +215,7 @@ collections:
                 options: [市集攤商, 校內攤位]
                 hint: 網站會依分區分開列出。
               - { name: host, label: 負責班級或社團, required: false }
-              - { name: image, label: 攤位照片, widget: image, required: false, hint: 建議用正方形照片，網頁上點照片可以放大。 }
+              - { name: image, label: 攤位照片, widget: image, required: false, hint: 建議用正方形照片，網頁上點照片可以放大。可以直接上傳，或貼 Google 雲端硬碟的單一檔案連結（共用設定要改成「知道連結的任何人」）。 }
               - { name: instagram, label: Instagram, required: false, hint: 貼攤位的 IG 帳號（例如 @mumu_dango）或 IG 網址。 }
               - name: spot
                 label: 配置圖位置

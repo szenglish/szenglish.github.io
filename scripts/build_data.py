@@ -227,6 +227,16 @@ def instagram_link(value):
     return {"url": f"https://www.instagram.com/{handle}/", "handle": "@" + handle}
 
 
+def image_link(value):
+    """攤位照片：Google 雲端硬碟的分享連結不能直接當圖片顯示，轉成圖片網址。
+    檔案要設成「知道連結的任何人都能查看」才看得到。"""
+    value = str(value or "").strip()
+    match = re.search(r"drive\.google\.com/(?:file/d/|open\?id=|uc\?(?:export=\w+&)?id=)([A-Za-z0-9_-]{10,})", value)
+    if match:
+        return f"https://drive.google.com/thumbnail?id={match.group(1)}&sz=w1200"
+    return asset_path(value)
+
+
 def spot_number(value):
     """配置圖位置：正整數才算，其他當作沒填。"""
     try:
@@ -269,7 +279,7 @@ def build_christmas():
                 "name": text(item.get("name")),
                 "group": text(item.get("group")) or "市集攤商",
                 "host": text(item.get("host")),
-                "image": asset_path(item.get("image")),
+                "image": image_link(item.get("image")),
                 "instagram": instagram_link(item.get("instagram")),
                 "spot": spot_number(item.get("spot")),
                 "truck": item.get("truck") is True,
