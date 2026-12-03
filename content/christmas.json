@@ -3,7 +3,7 @@
   "tagline": "綻放耶誕・點亮校園",
   "subtitle": "美食市集・耶誕摸彩・音樂派對",
   "date": "2026/12/23",
-  "startTime": "12:00",
+  "startTime": "11:00",
   "endTime": "16:00",
   "place": "樹人醫專 林蔭大道",
   "mapUrl": "",
@@ -56,6 +56,28 @@
       "menu": "吉拿棒\n手標泰奶"
     },
     {
+      "name": "哪嚕紅豆",
+      "group": "市集攤商",
+      "host": "",
+      "image": "",
+      "instagram": "https://www.instagram.com/szmc.japanese",
+      "spot": null,
+      "truck": false,
+      "desc": "",
+      "menu": "紅豆湯圓湯"
+    },
+    {
+      "name": "吉雞蛋糕",
+      "group": "市集攤商",
+      "host": "",
+      "image": "",
+      "instagram": "https://www.instagram.com/jidangao2026",
+      "spot": null,
+      "truck": false,
+      "desc": "",
+      "menu": "雞蛋糕"
+    },
+    {
       "name": "藻典來啃素",
       "group": "市集攤商",
       "host": "",
@@ -98,6 +120,17 @@
       "truck": false,
       "desc": "",
       "menu": "蔬食小菜丸\n草莓叭噗冰\n自家熬煮瓶裝飲料"
+    },
+    {
+      "name": "來丸章魚燒",
+      "group": "市集攤商",
+      "host": "",
+      "image": "",
+      "instagram": "",
+      "spot": null,
+      "truck": false,
+      "desc": "",
+      "menu": ""
     },
     {
       "name": "Pizza Ernie's 爾尼披薩",
@@ -197,39 +230,6 @@
       "truck": false,
       "desc": "",
       "menu": "草莓冰沙、草莓牛奶\n果汁氣泡飲"
-    },
-    {
-      "name": "哪嚕紅豆",
-      "group": "市集攤商",
-      "host": "",
-      "image": "",
-      "instagram": "",
-      "spot": null,
-      "truck": false,
-      "desc": "",
-      "menu": ""
-    },
-    {
-      "name": "吉雞蛋糕",
-      "group": "市集攤商",
-      "host": "",
-      "image": "",
-      "instagram": "",
-      "spot": null,
-      "truck": false,
-      "desc": "",
-      "menu": ""
-    },
-    {
-      "name": "來丸章魚燒",
-      "group": "市集攤商",
-      "host": "",
-      "image": "",
-      "instagram": "",
-      "spot": null,
-      "truck": false,
-      "desc": "",
-      "menu": ""
     },
     {
       "name": "職想過聖誕",
