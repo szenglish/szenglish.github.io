@@ -9,55 +9,58 @@
   <meta property="og:locale" content="zh_TW">
   <meta property="og:type" content="website">
   <meta property="og:title" content="繽紛聖誕市集｜應用英語科學會">
-  <meta property="og:description" content="攤位介紹、活動流程與闖關集章，一起來林蔭大道過聖誕！">
+  <meta property="og:description" content="美食攤位、舞台表演與闖關集章，一起來林蔭大道過聖誕！">
   <meta property="og:url" content="https://szenglish.github.io/christmas.html">
-  <meta property="og:image" content="https://szenglish.github.io/assets/images/share.jpg">
+  <meta property="og:image" content="https://szenglish.github.io/assets/uploads/DSC04692.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0e2a21">
+  <meta name="theme-color" content="#8b1a20">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,600&family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,600&family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="css/christmas.css">
 </head>
 <body>
-  <div class="snow" aria-hidden="true"></div>
+  <a class="skip" href="#main">跳到主要內容</a>
 
-  <header class="xm-top">
-    <a class="xm-home" href="index.html">← 應用英語科學會</a>
-    <nav class="xm-nav" aria-label="本頁導覽" id="xm-nav" hidden></nav>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="index.html" aria-label="回樹人醫專應用英語科學會首頁">
+        <img src="assets/images/logo.webp" alt="樹人醫專應用英語科學會" width="136" height="40">
+      </a>
+      <nav class="top-nav" id="top-nav" aria-label="本頁導覽"></nav>
+    </div>
   </header>
 
   <main id="main">
-    <section class="hero">
-      <div class="hero-text">
+    <section class="hero" id="hero">
+      <svg class="lights" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 8 Q150 70 300 8 T600 8 T900 8 T1200 8" />
+      </svg>
+      <div class="hero-bulbs" id="hero-bulbs" aria-hidden="true"></div>
+      <div class="hero-inner">
         <p class="hero-tag" id="hero-tag">Christmas Market</p>
         <h1 class="hero-title" id="hero-title">繽紛聖誕市集</h1>
-        <ul class="hero-facts" id="hero-facts"></ul>
-        <div class="countdown" id="countdown" hidden></div>
-      </div>
-      <div class="hero-art" id="hero-art">
-        <svg class="tree" viewBox="0 0 200 240" aria-hidden="true">
-          <path d="M100 18 L150 92 H128 L168 150 H140 L186 214 H14 L60 150 H32 L72 92 H50 Z" />
-          <rect x="88" y="214" width="24" height="20" rx="2" class="trunk" />
-          <path d="M100 2 l5.3 10.7 11.8 1.7 -8.5 8.3 2 11.8 -10.6 -5.6 -10.6 5.6 2 -11.8 -8.5 -8.3 11.8 -1.7 Z" class="star" />
-          <circle cx="86" cy="76" r="5" class="bauble b1" /><circle cx="118" cy="104" r="5" class="bauble b2" />
-          <circle cx="74" cy="134" r="6" class="bauble b3" /><circle cx="128" cy="166" r="6" class="bauble b1" />
-          <circle cx="66" cy="192" r="6" class="bauble b2" /><circle cx="104" cy="186" r="6" class="bauble b3" />
-          <circle cx="150" cy="200" r="5" class="bauble b1" />
-        </svg>
+        <p class="hero-sub" id="hero-sub"></p>
       </div>
     </section>
 
+    <div class="info-wrap">
+      <dl class="info" id="info"></dl>
+    </div>
+
     <div id="sections">
-      <p class="xm-status" role="status">載入中…</p>
+      <p class="status" role="status">載入中…</p>
     </div>
   </main>
 
-  <footer class="xm-foot">
-    <p>主辦：樹人醫專應用英語科學會</p>
-    <p><a href="index.html">回科學會網站</a> · <a href="https://www.instagram.com/szmc_e/" target="_blank" rel="noopener">Instagram</a></p>
+  <footer class="foot">
+    <div class="foot-inner">
+      <img src="assets/images/logo.webp" alt="樹人醫專應用英語科學會" width="170" height="50">
+      <p>主辦：樹人醫專應用英語科學會</p>
+      <p class="foot-links"><a href="index.html">科學會網站</a><a href="https://www.instagram.com/szmc_e/" target="_blank" rel="noopener">Instagram</a><a href="contact.html">聯絡我們</a></p>
+    </div>
   </footer>
 
   <script src="js/christmas.js"></script>

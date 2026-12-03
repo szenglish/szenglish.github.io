@@ -186,7 +186,7 @@ collections:
           - { name: endTime, label: 結束時間, required: false, hint: 例如 16:00 }
           - { name: place, label: 地點 }
           - { name: mapUrl, label: 地圖連結, required: false, hint: 在 Google 地圖按「分享」複製連結貼上。 }
-          - { name: cover, label: 主視覺圖片, widget: image, required: false, hint: 活動海報或主視覺，橫式效果最好。 }
+          - { name: cover, label: 主視覺圖片, widget: image, required: false, hint: 頁面最上方的大圖，請用橫式照片。 }
           - { name: intro, label: 活動介紹, widget: text, required: false, hint: 空一行就是新的一段。 }
           - name: schedule
             label: 活動流程
@@ -203,10 +203,16 @@ collections:
             label_singular: 攤位
             widget: list
             required: false
-            summary: "{{name}}｜{{host}}"
+            summary: "{{group}}｜{{name}}"
             hint: 拖曳可以調整順序，網站會依序編號。
             fields:
               - { name: name, label: 攤位名稱 }
+              - name: group
+                label: 分區
+                widget: select
+                default: 市集攤商
+                options: [市集攤商, 校內攤位]
+                hint: 網站會依分區分開列出。
               - { name: host, label: 負責班級或社團, required: false }
               - { name: image, label: 攤位照片, widget: image, required: false }
               - { name: desc, label: 攤位介紹, widget: text, required: false }
@@ -227,3 +233,10 @@ collections:
                   - { name: name, label: 關卡名稱 }
                   - { name: task, label: 任務內容, widget: text, required: false }
               - { name: prize, label: 完成獎勵, widget: text, required: false }
+          - name: gallery
+            label: 往年活動照片
+            widget: image
+            multiple: true
+            required: false
+            hint: 顯示在頁面下方的照片牆，建議放 3 到 6 張。
+          - { name: recapLink, label: 往年活動報導連結, required: false, hint: 例如 news/20251225/，照片牆下方會出現「看去年的報導」。 }

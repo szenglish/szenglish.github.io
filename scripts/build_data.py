@@ -244,6 +244,7 @@ def build_christmas():
         "booths": [
             {
                 "name": text(item.get("name")),
+                "group": text(item.get("group")) or "市集攤商",
                 "host": text(item.get("host")),
                 "image": asset_path(item.get("image")),
                 "desc": text(item.get("desc")),
@@ -259,6 +260,8 @@ def build_christmas():
             ],
             "prize": text(challenge.get("prize")),
         },
+        "gallery": [asset_path(image) for image in entry.get("gallery") or [] if text(image)],
+        "recapLink": text(entry.get("recapLink")),
     }
 
 

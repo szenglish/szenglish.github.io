@@ -6,13 +6,214 @@
   "endTime": "",
   "place": "樹人醫專 林蔭大道",
   "mapUrl": "",
+  "cover": "/assets/uploads/DSC04692.webp",
   "intro": "",
-  "cover": "",
   "schedule": [],
-  "booths": [],
+  "booths": [
+    {
+      "name": "木馬烤糰子",
+      "group": "市集攤商",
+      "host": "",
+      "image": "",
+      "desc": "",
+      "menu": ""
+    },
+    {
+      "name": "熊賀野義式冰淇淋",
+      "group": "市集攤商",
+      "host": "",
+      "image": "",
+      "desc": "",
+      "menu": ""
+    },
+    {
+      "name": "Hug Hug 糖葫蘆",
+      "group": "市集攤商",
+      "host": "",
+      "image": "",
+      "desc": "",
+      "menu": ""
+    },
+    {
+      "name": "藻典來啃素",
+      "group": "市集攤商",
+      "host": "",
+      "image": "",
+      "desc": "",
+      "menu": ""
+    },
+    {
+      "name": "麻姐鹹豬肉",
+      "group": "市集攤商",
+      "host": "",
+      "image": "",
+      "desc": "",
+      "menu": ""
+    },
+    {
+      "name": "麻辣哥無油低卡",
+      "group": "市集攤商",
+      "host": "",
+      "image": "",
+      "desc": "",
+      "menu": ""
+    },
+    {
+      "name": "ᴮᵁ咘嘟ᴰᵁ 蔬食小菜丸燒",
+      "group": "市集攤商",
+      "host": "",
+      "image": "",
+      "desc": "",
+      "menu": ""
+    },
+    {
+      "name": "西尾家日本糰子五平餅專賣店",
+      "group": "市集攤商",
+      "host": "",
+      "image": "",
+      "desc": "",
+      "menu": ""
+    },
+    {
+      "name": "SingHomei 咖椰球",
+      "group": "市集攤商",
+      "host": "",
+      "image": "",
+      "desc": "",
+      "menu": ""
+    },
+    {
+      "name": "老鳳港式路邊小吃",
+      "group": "市集攤商",
+      "host": "",
+      "image": "",
+      "desc": "",
+      "menu": ""
+    },
+    {
+      "name": "蜜果茶熟",
+      "group": "市集攤商",
+      "host": "",
+      "image": "",
+      "desc": "",
+      "menu": ""
+    },
+    {
+      "name": "鼠杯秀Special",
+      "group": "市集攤商",
+      "host": "",
+      "image": "",
+      "desc": "",
+      "menu": ""
+    },
+    {
+      "name": "哪嚕紅豆",
+      "group": "市集攤商",
+      "host": "",
+      "image": "",
+      "desc": "",
+      "menu": ""
+    },
+    {
+      "name": "吉雞蛋糕",
+      "group": "市集攤商",
+      "host": "",
+      "image": "",
+      "desc": "",
+      "menu": ""
+    },
+    {
+      "name": "來丸章魚燒",
+      "group": "市集攤商",
+      "host": "",
+      "image": "",
+      "desc": "",
+      "menu": ""
+    },
+    {
+      "name": "Pizza Ernie's 爾尼披薩",
+      "group": "市集攤商",
+      "host": "",
+      "image": "",
+      "desc": "",
+      "menu": ""
+    },
+    {
+      "name": "S'more TACO墨西哥捲餅",
+      "group": "市集攤商",
+      "host": "",
+      "image": "",
+      "desc": "",
+      "menu": ""
+    },
+    {
+      "name": "Jia Ba Li呷叭哩-義式餐廚",
+      "group": "市集攤商",
+      "host": "",
+      "image": "",
+      "desc": "",
+      "menu": ""
+    },
+    {
+      "name": "泰飢渴泰奶",
+      "group": "市集攤商",
+      "host": "",
+      "image": "",
+      "desc": "",
+      "menu": ""
+    },
+    {
+      "name": "職想過聖誕",
+      "group": "校內攤位",
+      "host": "",
+      "image": "",
+      "desc": "",
+      "menu": ""
+    },
+    {
+      "name": "Carrie班",
+      "group": "校內攤位",
+      "host": "",
+      "image": "",
+      "desc": "",
+      "menu": ""
+    },
+    {
+      "name": "應英咖啡廳",
+      "group": "校內攤位",
+      "host": "",
+      "image": "",
+      "desc": "",
+      "menu": ""
+    },
+    {
+      "name": "Alex",
+      "group": "校內攤位",
+      "host": "",
+      "image": "",
+      "desc": "",
+      "menu": ""
+    },
+    {
+      "name": "護理科",
+      "group": "校內攤位",
+      "host": "",
+      "image": "",
+      "desc": "",
+      "menu": ""
+    }
+  ],
   "challenge": {
     "intro": "",
     "stations": [],
     "prize": ""
-  }
+  },
+  "gallery": [
+    "/assets/uploads/DSC04725.webp",
+    "/assets/uploads/DSC04708.webp",
+    "/assets/uploads/DSC04789.webp",
+    "/assets/uploads/DSC04837.webp",
+    "/assets/uploads/DSC04737.webp"
+  ],
+  "recapLink": "news/20251225/"
 }
