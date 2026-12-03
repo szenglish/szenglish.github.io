@@ -85,7 +85,7 @@
 
     if (info.cover) {
       document.getElementById("kv-art").appendChild(el("img", {
-        src: info.cover, alt: (info.title || "聖誕市集") + " 主視覺", width: "1866", height: "1042"
+        src: info.cover, alt: (info.title || "聖誕市集") + " 主視覺", width: "2000", height: "1125"
       }));
     }
 
@@ -322,15 +322,21 @@
     return section("challenge", "闖關集章", children, { tone: "red" });
   }
 
-  function renderGallery(info) {
-    if (!info.gallery.length) return null;
-    var children = [el("ul", { class: "gallery" }, info.gallery.map(function (src) {
-      return el("li", {}, [el("img", { src: src, alt: "往年聖誕活動照片", loading: "lazy" })]);
-    }))];
-    if (info.recapLink) {
-      children.push(el("p", { class: "gallery-more" }, [el("a", { class: "button", href: info.recapLink, text: "看去年的活動報導 →" })]));
-    }
-    return section("memories", "去年的市集", children, { nav: "往年回顧", icon: "heart" });
+  // 往年回顧：每一年一組拍立得照片，下面連到那年的報導。
+  function renderMemories(memories) {
+    if (!memories.length) return null;
+    return section("memories", "往年回顧", memories.map(function (year) {
+      return el("div", { class: "memory" }, [
+        el("h3", { class: "memory-title" }, [
+          year.year ? el("span", { class: "memory-year", text: year.year }) : null,
+          el("span", { text: year.title.replace(year.year, "").trim() || year.title })
+        ]),
+        el("ul", { class: "gallery" }, year.photos.map(function (src) {
+          return el("li", {}, [el("img", { src: src, alt: year.title + " 活動照片", loading: "lazy" })]);
+        })),
+        year.link ? el("p", { class: "gallery-more" }, [el("a", { class: "button", href: year.link, text: "看 " + (year.year || "") + " 活動報導 →" })]) : null
+      ]);
+    }), { icon: "heart", lead: "一起回味過去 " + memories.length + " 年在林蔭大道的聖誕市集。" });
   }
 
   function renderNav(sections) {
@@ -343,7 +349,7 @@
   function render(info) {
     info.booths = info.booths || [];
     info.schedule = info.schedule || [];
-    info.gallery = info.gallery || [];
+    info.memories = info.memories || [];
     info.challenge = info.challenge || { stations: [] };
     var target = document.getElementById("sections");
     target.textContent = "";
@@ -355,7 +361,7 @@
       renderBooths(info.booths),
       renderSchedule(info.schedule),
       renderChallenge(info.challenge),
-      renderGallery(info)
+      renderMemories(info.memories)
     ].filter(Boolean);
     sections.forEach(function (s) { target.appendChild(s); });
     renderNav(sections);

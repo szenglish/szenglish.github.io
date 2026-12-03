@@ -286,8 +286,15 @@ def build_christmas():
             ],
             "prize": text(challenge.get("prize")),
         },
-        "gallery": [asset_path(image) for image in entry.get("gallery") or [] if text(image)],
-        "recapLink": text(entry.get("recapLink")),
+        "memories": [
+            {
+                "year": text(item.get("year")),
+                "title": text(item.get("title")),
+                "photos": [asset_path(image) for image in item.get("photos") or [] if text(image)],
+                "link": text(item.get("link")),
+            }
+            for item in entry.get("memories") or [] if item.get("photos")
+        ],
     }
 
 

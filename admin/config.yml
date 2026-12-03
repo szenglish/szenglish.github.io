@@ -243,10 +243,15 @@ collections:
                   - { name: name, label: 關卡名稱 }
                   - { name: task, label: 任務內容, widget: text, required: false }
               - { name: prize, label: 完成獎勵, widget: text, required: false }
-          - name: gallery
-            label: 往年活動照片
-            widget: image
-            multiple: true
+          - name: memories
+            label: 往年回顧
+            label_singular: 年份
+            widget: list
             required: false
-            hint: 顯示在頁面下方的照片牆，建議放 3 到 6 張。
-          - { name: recapLink, label: 往年活動報導連結, required: false, hint: 例如 news/20251225/，照片牆下方會出現「看去年的報導」。 }
+            summary: "{{title}}"
+            hint: 每一年一組，排在越上面越先顯示（新的年份請拖到最上面）。
+            fields:
+              - { name: year, label: 年份, hint: 例如 2025 }
+              - { name: title, label: 活動名稱, hint: 例如 2025 繽紛耶誕嘉年華 }
+              - { name: photos, label: 照片, widget: image, multiple: true, hint: 建議放 3 到 6 張。 }
+              - { name: link, label: 活動報導連結, required: false, hint: 例如 news/20251225/ }

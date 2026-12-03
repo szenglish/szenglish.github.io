@@ -281,12 +281,30 @@
     "stations": [],
     "prize": ""
   },
-  "gallery": [
-    "/assets/uploads/DSC04725.webp",
-    "/assets/uploads/DSC04708.webp",
-    "/assets/uploads/DSC04789.webp",
-    "/assets/uploads/DSC04837.webp",
-    "/assets/uploads/DSC04737.webp"
-  ],
-  "recapLink": "news/20251225/"
+  "memories": [
+    {
+      "year": "2025",
+      "title": "2025 繽紛耶誕嘉年華",
+      "photos": [
+        "/assets/uploads/DSC04692.webp",
+        "/assets/uploads/DSC04725.webp",
+        "/assets/uploads/DSC04708.webp",
+        "/assets/uploads/DSC04789.webp",
+        "/assets/uploads/DSC04737.webp"
+      ],
+      "link": "news/20251225/"
+    },
+    {
+      "year": "2024",
+      "title": "2024 樹人聖誕嘉年華",
+      "photos": [
+        "/assets/uploads/legacy/20241225/01.webp",
+        "/assets/uploads/legacy/20241225/03.webp",
+        "/assets/uploads/legacy/20241225/06.webp",
+        "/assets/uploads/legacy/20241225/04.webp",
+        "/assets/uploads/legacy/20241225/08.webp"
+      ],
+      "link": "news/20241225/"
+    }
+  ]
 }
