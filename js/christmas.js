@@ -88,17 +88,17 @@
     if (day) {
       var weekday = WEEKDAYS[new Date(Date.UTC(day.y, day.m - 1, day.d)).getUTCDay()];
       var hours = info.startTime ? info.startTime + (info.endTime ? "–" + info.endTime : "") : "";
-      band.appendChild(card("band-date", "DATE", day.m + "/" + day.d, "週" + weekday + (hours ? "\n" + hours : "")));
+      band.appendChild(card("band-date", day.m + "/" + day.d, "週" + weekday + (hours ? "\n" + hours : "")));
     }
     if (info.place) {
       var parts = info.place.trim().split(/\s+/);
       var main = parts.pop();
-      var place = card("band-place", "PLACE", main, parts.join(" "));
-      place.appendChild(el("a", { class: "band-map", href: info.mapUrl || MAP_FALLBACK, target: "_blank", rel: "noopener", text: "看地圖 ↗" }));
+      var place = card("band-place", main, parts.join(" "));
+      place.appendChild(el("a", { class: "band-map", href: info.mapUrl || MAP_FALLBACK, target: "_blank", rel: "noopener", text: "看地圖" }));
       band.appendChild(place);
     }
     if (day) {
-      var count = card("band-count", "COUNTDOWN");
+      var count = card("band-count");
       var box = el("div", { class: "tiles", "aria-live": "off" });
       count.appendChild(box);
       band.appendChild(count);
@@ -106,8 +106,8 @@
     }
   }
 
-  function card(cls, tag, big, small) {
-    var kids = [el("span", { class: "band-tag", text: tag })];
+  function card(cls, big, small) {
+    var kids = [];
     if (big) kids.push(el("strong", { class: "band-big", text: big }));
     if (small) kids.push(el("span", { class: "band-small", text: small }));
     return el("li", { class: "band-card " + cls }, kids);
@@ -345,7 +345,7 @@
         el("ul", { class: "gallery" }, year.photos.map(function (src) {
           return el("li", {}, [el("img", { src: src, alt: year.title + " 活動照片", loading: "lazy" })]);
         })),
-        year.link ? el("p", { class: "gallery-more" }, [el("a", { class: "button", href: year.link, text: "看 " + (year.year || "") + " 活動報導 →" })]) : null
+        year.link ? el("p", { class: "gallery-more" }, [el("a", { class: "button", href: year.link, text: "看 " + (year.year || "") + " 活動報導" })]) : null
       ]);
     }), { tone: "paper" });
   }
