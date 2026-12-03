@@ -68,7 +68,7 @@
     }, [
       el("div", { class: "block-inner" }, [
         el("header", { class: "block-head" }, [
-          el("h2", { class: "label", id: id + "-title", text: title }),
+          el("h2", { class: "block-title", id: id + "-title", text: title }),
           options.lead ? el("p", { class: "block-lead", text: options.lead }) : null,
           options.sticker ? el("img", { class: "sticker " + options.sticker.cls, src: options.sticker.src, alt: "", loading: "lazy", width: options.sticker.w, height: options.sticker.h }) : null
         ])
@@ -159,8 +159,9 @@
       img.src = booth.image;
       img.alt = booth.name + " 攤位照片";
     }
-    document.getElementById("viewer-no").textContent = "No." + booth.number + "｜" + booth.group;
+    document.getElementById("viewer-no").textContent = pad(booth.number) + "｜" + booth.group;
     document.getElementById("viewer-name").textContent = booth.name;
+    document.getElementById("viewer-desc").textContent = [booth.host, booth.desc, booth.menu.join("\n")].filter(Boolean).join("\n\n");
     var ig = document.getElementById("viewer-ig");
     ig.hidden = !booth.instagram;
     ig.textContent = "";
@@ -170,7 +171,6 @@
       ig.appendChild(document.createTextNode(booth.instagram.handle));
     }
     if (viewer.showModal) viewer.showModal();
-    else if (booth.image) window.open(booth.image, "_blank");
   }
   viewer.addEventListener("click", function (event) {
     if (event.target === viewer) viewer.close();
@@ -182,78 +182,57 @@
     ]);
   }
 
-  // 還沒有照片時，用攤位名稱的第一個字當封面。
-  function emptyPhoto(booth) {
-    var first = Array.from(booth.name.replace(/[^\p{L}\p{N}]/gu, ""))[0] || "★";
-    return el("div", { class: "stall-photo is-empty", "aria-hidden": "true" }, [el("span", { text: first })]);
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // 跳到配置圖或清單上的同一個攤位，閃一下讓人看到是哪一個。
+  function jumpTo(id) {
+    var node = document.getElementById(id);
+    if (!node) return;
+    node.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    node.classList.remove("is-found");
+    void node.offsetWidth;
+    node.classList.add("is-found");
+    setTimeout(function () { node.classList.remove("is-found"); }, 1700);
   }
 
-  function boothCard(booth) {
-    var photo;
+  function boothRow(booth) {
+    var name = el("button", { type: "button", class: "stall-name", text: booth.name });
+    name.addEventListener("click", function () { openViewer(booth); });
+
+    var photo = null;
     if (booth.image) {
-      var img = el("img", { src: booth.image, alt: "", loading: "lazy" });
+      var img = el("img", { src: booth.image, alt: "", loading: "lazy", width: "88", height: "88" });
       photo = el("button", { type: "button", class: "stall-photo", "aria-label": "放大 " + booth.name + " 的照片" }, [img]);
       photo.addEventListener("click", function () { openViewer(booth); });
-      // 照片載入失敗（例如雲端硬碟沒開放分享）時改回預設圖，放大時也不顯示照片。
+      // 照片載入失敗（例如雲端硬碟沒開放分享）就不顯示，放大時也不顯示照片。
       img.addEventListener("error", function () {
         booth.image = "";
-        if (photo.parentNode) photo.parentNode.replaceChild(emptyPhoto(booth), photo);
+        if (photo.parentNode) photo.parentNode.removeChild(photo);
       });
-    } else {
-      photo = emptyPhoto(booth);
     }
-    return el("li", { class: "stall", "data-group": booth.group }, [
-      el("div", { class: "stall-media" }, [photo, el("span", { class: "stall-no", text: String(booth.number) })]),
+
+    var links = [];
+    if (booth.instagram) links.push(igButton(booth.instagram));
+    if (booth.spot) {
+      var find = el("button", { type: "button", class: "find", text: "在配置圖上找" });
+      find.addEventListener("click", function () { jumpTo("spot-" + booth.number); });
+      links.push(find);
+    }
+
+    return el("li", { class: "stall", id: "stall-" + booth.number }, [
+      el("span", { class: "no", text: pad(booth.number) }),
       el("div", { class: "stall-body" }, [
-        el("p", { class: "stall-group", text: booth.group }),
-        el("h3", { class: "stall-name", text: booth.name }),
+        name,
         booth.host ? el("p", { class: "stall-host", text: booth.host }) : null,
         booth.desc ? el("p", { class: "stall-desc", text: booth.desc }) : null,
-        booth.menu.length ? el("ul", { class: "stall-menu" }, booth.menu.map(function (line) { return el("li", { text: line }); })) : null,
-        booth.instagram ? igButton(booth.instagram) : null
-      ])
+        links.length ? el("p", { class: "stall-links" }, links) : null
+      ]),
+      photo
     ]);
   }
 
-  function renderBooths(booths) {
-    if (!booths.length) {
-      return section("booths", "攤位介紹", [el("p", { class: "soon", text: "攤位名單即將公布，敬請期待！" })], { tone: "green", icon: "candy" });
-    }
-    var groups = [];
-    booths.forEach(function (booth) { if (groups.indexOf(booth.group) < 0) groups.push(booth.group); });
-
-    var list = el("ol", { class: "stalls" }, booths.map(boothCard));
-    var children = [];
-    if (groups.length > 1) {
-      var buttons = [];
-      var filters = el("div", { class: "filters", role: "group", "aria-label": "依分區篩選攤位" });
-      [{ name: "全部", count: booths.length }].concat(groups.map(function (g) {
-        return { name: g, count: booths.filter(function (b) { return b.group === g; }).length };
-      })).forEach(function (option, index) {
-        var button = el("button", { type: "button", class: "filter", "aria-pressed": String(index === 0) }, [
-          option.name, el("span", { class: "filter-count", text: String(option.count) })
-        ]);
-        button.addEventListener("click", function () {
-          buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b === button)); });
-          Array.prototype.forEach.call(list.children, function (item) {
-            item.hidden = index !== 0 && item.getAttribute("data-group") !== option.name;
-          });
-        });
-        buttons.push(button);
-        filters.appendChild(button);
-      });
-      children.push(filters);
-    }
-    children.push(list);
-    return section("booths", "攤位介紹", children, {
-      tone: "green", lead: booths.length + " 攤",
-      sticker: { cls: "sticker-wave", src: "assets/images/christmas/mascot-wave.webp", w: "360", h: "602" }
-    });
-  }
-
   // 攤位配置圖：場地固定的地標寫在這裡，攤位依後台的「配置圖位置」排進中間那一排。
-  function renderMap(booths) {
-    if (!booths.length) return null;
+  function venueMap(booths) {
     var placed = booths.filter(function (b) { return b.spot; });
     var slots = placed.length ? Math.max.apply(null, placed.map(function (b) { return b.spot; })) : 0;
     var bySpot = {};
@@ -266,12 +245,12 @@
         row.appendChild(el("li", { class: "v-cell is-empty", "aria-hidden": "true" }));
         continue;
       }
-      var cell = el("button", { type: "button", class: "v-stall", title: booth.name, "aria-label": "No." + booth.number + " " + booth.name }, [
+      var cell = el("button", { type: "button", class: "v-stall", id: "spot-" + booth.number, title: booth.name, "aria-label": pad(booth.number) + " " + booth.name + "，看攤位介紹" }, [
         el("span", { class: "v-no", text: pad(booth.number) }),
         el("span", { class: "v-name", text: booth.name }),
         booth.truck ? icon("truck") : null
       ]);
-      cell.addEventListener("click", openViewer.bind(null, booth));
+      cell.addEventListener("click", jumpTo.bind(null, "stall-" + booth.number));
       row.appendChild(el("li", { class: "v-cell" }, [cell]));
     }
     if (!slots) row.appendChild(el("li", { class: "v-cell is-soon", text: "攤位位置即將公布" }));
@@ -279,26 +258,47 @@
     function zone(cls, text, extra) {
       return el("div", { class: "v-zone " + cls }, [el("span", { text: text })].concat(extra || []));
     }
-    var venue = el("div", { class: "venue" }, [
-      zone("v-g", "往G棟"),
-      zone("v-bush", "樹叢區（往操場）"),
-      zone("v-stage", "舞台"),
-      zone("v-aud", "觀眾席"),
-      row,
-      zone("v-desk", "服務台"),
-      zone("v-gate", "入口"),
-      zone("v-park", "往停車場"),
-      zone("v-lawn", "草皮區（近C棟）", [el("span", { class: "v-ctrl", text: "控台" })]),
-      zone("v-p", "P 管制區域")
-    ]);
     var hasTruck = placed.some(function (b) { return b.truck; });
-    return section("map", "攤位配置圖", [
-      el("div", { class: "venue-wrap" }, [venue]),
-      el("p", { class: "venue-note" }, [
-        slots ? "點攤位可以看照片和 IG" : null,
-        hasTruck ? el("span", { class: "venue-key" }, [icon("truck"), "＝餐車"]) : null
-      ])
-    ], { nav: "配置圖", tone: "paper" });
+    return [
+      el("div", { class: "venue" }, [
+        zone("v-g", "往G棟"),
+        zone("v-bush", "樹叢區（往操場）"),
+        zone("v-stage", "舞台"),
+        zone("v-aud", "觀眾席"),
+        row,
+        zone("v-desk", "服務台"),
+        zone("v-gate", "入口"),
+        zone("v-park", "往停車場"),
+        zone("v-lawn", "草皮區（近C棟）", [el("span", { class: "v-ctrl", text: "控台" })]),
+        zone("v-p", "P 管制區域")
+      ]),
+      hasTruck ? el("p", { class: "venue-note" }, [el("span", { class: "venue-key" }, [icon("truck"), "是餐車"])]) : null
+    ];
+  }
+
+  function renderMarket(booths) {
+    if (!booths.length) {
+      return section("booths", "攤位", [el("p", { class: "soon", text: "攤位名單整理中，公布後會放在這裡。" })], { tone: "paper" });
+    }
+    var groups = [];
+    booths.forEach(function (booth) { if (groups.indexOf(booth.group) < 0) groups.push(booth.group); });
+    var placed = booths.some(function (b) { return b.spot; });
+
+    return section("booths", "攤位", venueMap(booths).concat([
+      el("div", { class: "market-groups" }, groups.map(function (group) {
+        var list = booths.filter(function (b) { return b.group === group; });
+        return el("div", { class: "market-group" }, [
+          el("h3", { class: "group-title" }, [group, el("span", { class: "group-count", text: list.length + " 攤" })]),
+          el("ol", { class: "stalls" }, list.map(boothRow))
+        ]);
+      }))
+    ]), {
+      tone: "paper",
+      lead: placed
+        ? "共 " + booths.length + " 攤，從舞台排到入口。點配置圖上的編號會跳到那一攤的介紹，點攤位名稱可以看照片和完整介紹。"
+        : "共 " + booths.length + " 攤，點攤位名稱可以看照片和完整介紹。",
+      sticker: { cls: "sticker-wave", src: "assets/images/christmas/mascot-wave.webp", w: "360", h: "602" }
+    });
   }
 
   function renderSchedule(items) {
@@ -347,7 +347,7 @@
         })),
         year.link ? el("p", { class: "gallery-more" }, [el("a", { class: "button", href: year.link, text: "看 " + (year.year || "") + " 活動報導" })]) : null
       ]);
-    }), { tone: "paper" });
+    }), { tone: "green" });
   }
 
   function renderNav(sections) {
@@ -368,8 +368,7 @@
     info.booths.forEach(function (booth, index) { booth.number = index + 1; });
     var sections = [
       renderAbout(info),
-      renderMap(info.booths),
-      renderBooths(info.booths),
+      renderMarket(info.booths),
       renderSchedule(info.schedule),
       renderChallenge(info.challenge),
       renderMemories(info.memories)
