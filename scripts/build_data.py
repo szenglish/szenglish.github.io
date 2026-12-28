@@ -300,6 +300,7 @@ def build_christmas():
             {
                 "year": text(item.get("year")),
                 "title": text(item.get("title")),
+                "summary": text(item.get("summary")),
                 "photos": [asset_path(image) for image in item.get("photos") or [] if text(image)],
                 "link": text(item.get("link")),
             }

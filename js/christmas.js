@@ -346,15 +346,19 @@
   function renderMemories(memories) {
     if (!memories.length) return null;
     return section("memories", "往年回顧", memories.map(function (year) {
+      var name = year.title.replace(year.year, "").trim() || year.title;
       return el("div", { class: "memory" }, [
-        el("h3", { class: "memory-title" }, [
-          year.year ? el("span", { class: "memory-year", text: year.year }) : null,
-          el("span", { text: year.title.replace(year.year, "").trim() || year.title })
+        el("div", { class: "memory-head" }, [
+          year.year ? el("span", { class: "memory-year", "aria-hidden": "true", text: year.year }) : null,
+          el("div", { class: "memory-text" }, [
+            el("h3", { class: "memory-title" }, [year.year ? el("span", { class: "sr-only", text: year.year + " " }) : null, name]),
+            year.summary ? el("p", { class: "memory-summary", text: year.summary }) : null
+          ]),
+          year.link ? el("a", { class: "memory-link", href: year.link, text: "閱讀完整報導" }) : null
         ]),
         el("ul", { class: "gallery" }, year.photos.map(function (src) {
           return el("li", {}, [el("img", { src: src, alt: year.title + " 活動照片", loading: "lazy" })]);
-        })),
-        year.link ? el("p", { class: "gallery-more" }, [el("a", { class: "button", href: year.link, text: "閱讀 " + (year.year || "") + " 活動報導" })]) : null
+        }))
       ]);
     }), { tone: "green" });
   }

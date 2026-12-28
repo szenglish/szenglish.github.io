@@ -253,5 +253,6 @@ collections:
             fields:
               - { name: year, label: 年份, hint: 例如 2025 }
               - { name: title, label: 活動名稱, hint: 例如 2025 繽紛耶誕嘉年華 }
+              - { name: summary, label: 活動摘要, widget: text, required: false, hint: 一到兩句介紹當年的活動，顯示在標題下方。 }
               - { name: photos, label: 照片, widget: image, multiple: true, hint: 建議放 3 到 6 張。 }
               - { name: link, label: 活動報導連結, required: false, hint: 例如 news/20251225/ }
