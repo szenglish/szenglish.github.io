@@ -352,7 +352,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outlin
   list-style: none;
 }
 .v-cell { flex: 1 1 0; min-width: 0; }
-.v-cell.is-empty { border: 2px dashed rgba(51, 33, 29, 0.15); border-radius: 8px; }
+.v-cell.is-truck { flex-grow: 2; }
+.v-cell.is-gap { flex: 0 0 auto; display: grid; place-items: center; padding: 0 2px; color: var(--muted); font-size: 13px; writing-mode: vertical-rl; letter-spacing: 0.2em; }
 .v-cell.is-soon { display: grid; place-items: center; min-height: 64px; border: 2px dashed var(--red); border-radius: 10px; color: var(--red); font-family: var(--round); font-size: 18px; }
 .v-stall {
   position: relative;
@@ -404,7 +405,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outlin
   .v-stall { flex-direction: row; justify-content: flex-start; gap: 10px; min-height: 40px; padding: 6px 12px; text-align: left; }
   .v-name { display: block; font-size: 15px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .v-stall .icon { margin-left: auto; }
-  .v-cell.is-empty { min-height: 12px; }
+  .v-cell.is-gap { writing-mode: horizontal-tb; padding: 2px 0; border-block: 2px dashed rgba(51, 33, 29, 0.15); }
 }
 
 

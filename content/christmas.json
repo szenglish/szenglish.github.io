@@ -17,7 +17,7 @@
       "host": "",
       "image": "/assets/uploads/christmas-booths/muma.webp",
       "instagram": "https://www.instagram.com/muma_0607",
-      "spot": 18,
+      "spot": 15,
       "truck": false,
       "desc": "木馬烤糰子，\n誕生於一個喜歡甜點與慢生活的小角落。\n我們相信，甜點不只是味覺的享受，\n更是一種溫柔的節奏。\n糰子的香氣，是時間烤出的溫柔；\n餡料的香甜，是雙手捏出的心意。\n在快轉的生活裡，\n給你一刻，讓世界慢慢轉，\n留下屬於「木馬」的獨特記憶。",
       "menu": "口味糰子\n黑糖蕨餅"
@@ -28,7 +28,7 @@
       "host": "",
       "image": "/assets/uploads/christmas-booths/bear.webp",
       "instagram": "https://www.instagram.com/rich.bear_gelato",
-      "spot": null,
+      "spot": 16,
       "truck": false,
       "desc": "",
       "menu": "義式冰淇淋"
@@ -39,43 +39,10 @@
       "host": "",
       "image": "/assets/uploads/christmas-booths/hughug.webp",
       "instagram": "https://www.instagram.com/hug_hug1309",
-      "spot": null,
+      "spot": 8,
       "truck": false,
       "desc": "",
       "menu": "季節水果糖葫蘆\n紅茶（鮮乳）、無糖高山冷泡茶、烏龍茶、綠茶"
-    },
-    {
-      "name": "法國道地吉拿棒",
-      "group": "市集攤商",
-      "host": "",
-      "image": "/assets/uploads/christmas-booths/churros.webp",
-      "instagram": "https://www.instagram.com/churros_1077",
-      "spot": null,
-      "truck": true,
-      "desc": "",
-      "menu": "吉拿棒\n手標泰奶"
-    },
-    {
-      "name": "哪嚕紅豆",
-      "group": "市集攤商",
-      "host": "",
-      "image": "/assets/uploads/christmas-booths/nalu.webp",
-      "instagram": "https://www.instagram.com/szmc.japanese",
-      "spot": null,
-      "truck": false,
-      "desc": "",
-      "menu": "紅豆湯圓湯"
-    },
-    {
-      "name": "吉雞蛋糕",
-      "group": "市集攤商",
-      "host": "",
-      "image": "/assets/uploads/christmas-booths/jidan.webp",
-      "instagram": "https://www.instagram.com/jidangao2026",
-      "spot": null,
-      "truck": false,
-      "desc": "",
-      "menu": "雞蛋糕"
     },
     {
       "name": "藻典來啃素",
@@ -83,7 +50,7 @@
       "host": "",
       "image": "/assets/uploads/christmas-booths/zaodian.webp",
       "instagram": "",
-      "spot": null,
+      "spot": 5,
       "truck": false,
       "desc": "",
       "menu": "全素烤玉米\n醬烤杏鮑菇"
@@ -94,7 +61,7 @@
       "host": "",
       "image": "/assets/uploads/christmas-booths/majie.webp",
       "instagram": "https://www.instagram.com/anessaltedpork",
-      "spot": null,
+      "spot": 10,
       "truck": false,
       "desc": "",
       "menu": "現煎鹹豬肉\n100% 芭樂汁"
@@ -105,7 +72,7 @@
       "host": "",
       "image": "/assets/uploads/christmas-booths/malage.webp",
       "instagram": "https://www.instagram.com/spicyman109",
-      "spot": null,
+      "spot": 6,
       "truck": false,
       "desc": "",
       "menu": "麻辣綜合餐、麻辣鴨血、麻辣豆腐、麻辣魚蛋"
@@ -116,43 +83,10 @@
       "host": "",
       "image": "/assets/uploads/christmas-booths/budu.webp",
       "instagram": "",
-      "spot": null,
+      "spot": 11,
       "truck": false,
       "desc": "",
       "menu": "蔬食小菜丸\n草莓叭噗冰\n自家熬煮瓶裝飲料"
-    },
-    {
-      "name": "來丸章魚燒",
-      "group": "市集攤商",
-      "host": "",
-      "image": "",
-      "instagram": "",
-      "spot": null,
-      "truck": false,
-      "desc": "",
-      "menu": ""
-    },
-    {
-      "name": "Pizza Ernie's 爾尼披薩",
-      "group": "市集攤商",
-      "host": "",
-      "image": "/assets/uploads/christmas-booths/pizza.webp",
-      "instagram": "https://www.instagram.com/erniepizza",
-      "spot": null,
-      "truck": true,
-      "desc": "",
-      "menu": "柴燒義式披薩"
-    },
-    {
-      "name": "S'more TACO墨西哥捲餅",
-      "group": "市集攤商",
-      "host": "",
-      "image": "/assets/uploads/christmas-booths/taco.webp",
-      "instagram": "",
-      "spot": null,
-      "truck": true,
-      "desc": "",
-      "menu": "TACO\n8 吋捲餅"
     },
     {
       "name": "西尾家日本糰子五平餅專賣店",
@@ -160,21 +94,10 @@
       "host": "",
       "image": "/assets/uploads/christmas-booths/nishio.webp",
       "instagram": "https://www.instagram.com/nishioke.tw",
-      "spot": null,
+      "spot": 20,
       "truck": false,
       "desc": "",
       "menu": "日本糰子、五平餅\n紅豆年糕湯\n手刷日本茶"
-    },
-    {
-      "name": "Jia Ba Li呷叭哩-義式餐廚",
-      "group": "市集攤商",
-      "host": "",
-      "image": "/assets/uploads/christmas-booths/jiabali.webp",
-      "instagram": "https://www.instagram.com/jia_ba_li",
-      "spot": null,
-      "truck": true,
-      "desc": "",
-      "menu": "燉飯、義大利麵、焗烤"
     },
     {
       "name": "SingHomei 咖椰球",
@@ -182,7 +105,7 @@
       "host": "",
       "image": "/assets/uploads/christmas-booths/singhomei.webp",
       "instagram": "https://www.instagram.com/sing_homei_",
-      "spot": null,
+      "spot": 17,
       "truck": false,
       "desc": "",
       "menu": "咖椰球、咖椰吐司\n馬來讚炒麵"
@@ -193,7 +116,7 @@
       "host": "",
       "image": "/assets/uploads/christmas-booths/laofeng.webp",
       "instagram": "https://www.instagram.com/lofung0722",
-      "spot": null,
+      "spot": 9,
       "truck": false,
       "desc": "",
       "menu": "西多士\n漏奶華"
@@ -204,21 +127,10 @@
       "host": "",
       "image": "/assets/uploads/christmas-booths/miguo.webp",
       "instagram": "",
-      "spot": null,
+      "spot": 21,
       "truck": false,
       "desc": "",
       "menu": "鮮果汁、冷泡茶、冰沙\n鮮果特調飲"
-    },
-    {
-      "name": "泰飢渴泰奶",
-      "group": "市集攤商",
-      "host": "",
-      "image": "/assets/uploads/christmas-booths/thai.webp",
-      "instagram": "",
-      "spot": null,
-      "truck": true,
-      "desc": "",
-      "menu": "泰式奶茶\n可爾必思"
     },
     {
       "name": "鼠杯秀Special",
@@ -226,10 +138,87 @@
       "host": "",
       "image": "",
       "instagram": "",
-      "spot": null,
+      "spot": 19,
       "truck": false,
       "desc": "",
       "menu": "草莓冰沙、草莓牛奶\n果汁氣泡飲"
+    },
+    {
+      "name": "哪嚕紅豆",
+      "group": "市集攤商",
+      "host": "",
+      "image": "/assets/uploads/christmas-booths/nalu.webp",
+      "instagram": "https://www.instagram.com/szmc.japanese",
+      "spot": 14,
+      "truck": false,
+      "desc": "",
+      "menu": "紅豆湯圓湯"
+    },
+    {
+      "name": "吉雞蛋糕",
+      "group": "市集攤商",
+      "host": "",
+      "image": "/assets/uploads/christmas-booths/jidan.webp",
+      "instagram": "https://www.instagram.com/jidangao2026",
+      "spot": 12,
+      "truck": false,
+      "desc": "",
+      "menu": "雞蛋糕"
+    },
+    {
+      "name": "來丸章魚燒",
+      "group": "市集攤商",
+      "host": "",
+      "image": "",
+      "instagram": "",
+      "spot": 7,
+      "truck": false,
+      "desc": "",
+      "menu": ""
+    },
+    {
+      "name": "Pizza Ernie's 爾尼披薩",
+      "group": "市集攤商",
+      "host": "",
+      "image": "/assets/uploads/christmas-booths/pizza.webp",
+      "instagram": "https://www.instagram.com/erniepizza",
+      "spot": 26,
+      "truck": true,
+      "desc": "",
+      "menu": "柴燒義式披薩"
+    },
+    {
+      "name": "S'more TACO墨西哥捲餅",
+      "group": "市集攤商",
+      "host": "",
+      "image": "/assets/uploads/christmas-booths/taco.webp",
+      "instagram": "",
+      "spot": 25,
+      "truck": true,
+      "desc": "",
+      "menu": "TACO\n8 吋捲餅"
+    },
+    {
+      "name": "Jia Ba Li呷叭哩-義式餐廚",
+      "group": "市集攤商",
+      "host": "",
+      "image": "/assets/uploads/christmas-booths/jiabali.webp",
+      "instagram": "https://www.instagram.com/jia_ba_li",
+      "spot": 23,
+      "truck": true,
+      "desc": "",
+      "menu": "燉飯、義大利麵、焗烤"
+    },
+    {
+      "name": "泰飢渴泰奶",
+      "group": "市集攤商",
+      "host": "",
+      "image": "/assets/uploads/christmas-booths/thai.webp",
+      "instagram": "",
+      "spot": 24,
+      "truck": true,
+      "desc": "",
+      "menu": "泰式奶茶\n可爾必思"
     },
     {
       "name": "職想過聖誕",
@@ -237,18 +226,18 @@
       "host": "",
       "image": "",
       "instagram": "",
-      "spot": null,
+      "spot": 2,
       "truck": false,
       "desc": "",
       "menu": ""
     },
     {
-      "name": "Carrie班",
+      "name": "耶誕甜點傳情",
       "group": "校內攤位",
       "host": "",
       "image": "",
       "instagram": "",
-      "spot": null,
+      "spot": 3,
       "truck": false,
       "desc": "",
       "menu": ""
@@ -259,29 +248,40 @@
       "host": "",
       "image": "",
       "instagram": "",
-      "spot": null,
+      "spot": 4,
       "truck": false,
       "desc": "",
       "menu": ""
     },
     {
-      "name": "Alex",
+      "name": "西洋音樂社",
       "group": "校內攤位",
       "host": "",
       "image": "",
       "instagram": "",
-      "spot": null,
+      "spot": 1,
       "truck": false,
       "desc": "",
       "menu": ""
     },
     {
-      "name": "護理科",
+      "name": "考前放鬆餅",
       "group": "校內攤位",
       "host": "",
       "image": "",
       "instagram": "",
-      "spot": null,
+      "spot": 18,
+      "truck": false,
+      "desc": "",
+      "menu": ""
+    },
+    {
+      "name": "ILP社",
+      "group": "校內攤位",
+      "host": "",
+      "image": "",
+      "instagram": "",
+      "spot": 13,
       "truck": false,
       "desc": "",
       "menu": ""

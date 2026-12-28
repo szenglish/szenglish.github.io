@@ -247,11 +247,12 @@
     var bySpot = {};
     placed.forEach(function (b) { bySpot[b.spot] = b; });
 
-    var row = el("ol", { class: "v-row", "aria-label": "攤位，從舞台到入口" });
+    var row = el("ol", { class: "v-row", "aria-label": "攤位，從舞台到圓環" });
     for (var spot = 1; spot <= slots; spot++) {
       var booth = bySpot[spot];
+      // 中間空下來的格子是讓人穿過攤位的通道。
       if (!booth) {
-        row.appendChild(el("li", { class: "v-cell is-empty", "aria-hidden": "true" }));
+        row.appendChild(el("li", { class: "v-cell is-gap", text: "通道" }));
         continue;
       }
       var cell = el("button", { type: "button", class: "v-stall", id: "spot-" + booth.number, title: booth.name, "aria-label": pad(booth.number) + " " + booth.name + "，看攤位介紹" }, [
@@ -260,7 +261,7 @@
         booth.truck ? icon("truck") : null
       ]);
       cell.addEventListener("click", jumpTo.bind(null, "stall-" + booth.number));
-      row.appendChild(el("li", { class: "v-cell" }, [cell]));
+      row.appendChild(el("li", { class: booth.truck ? "v-cell is-truck" : "v-cell" }, [cell]));
     }
     if (!slots) row.appendChild(el("li", { class: "v-cell is-soon", text: "攤位位置即將公布" }));
 
@@ -276,7 +277,7 @@
         zone("v-aud", "觀眾席"),
         row,
         zone("v-desk", "服務台"),
-        zone("v-gate", "入口"),
+        zone("v-gate", "圓環"),
         zone("v-park", "往停車場"),
         zone("v-lawn", "草皮區（近C棟）", [el("span", { class: "v-ctrl", text: "控台" })]),
         zone("v-p", "P 管制區域")
