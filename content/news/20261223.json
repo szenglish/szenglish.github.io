@@ -44,10 +44,15 @@
     },
     {
       "images": [
-        "/assets/uploads/市集人潮.webp",
-        "/assets/uploads/市集全景.webp"
+        "/assets/uploads/市集人潮.webp"
       ],
       "caption": "活動現場湧入滿滿人潮，整條林蔭大道熱鬧非凡，吸引近千名師生共襄盛舉、歡度聖誕佳節"
+    },
+    {
+      "images": [
+        "/assets/uploads/市集全景.webp"
+      ],
+      "caption": ""
     }
   ],
   "photoNumbers": true,
