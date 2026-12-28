@@ -226,6 +226,85 @@
     }).filter(Boolean);
   }
 
+  // 點文章裡的照片，跳出原比例大圖；可以切換上一張、下一張。
+  function setupLightbox(root) {
+    var shots = [];
+    root.querySelectorAll(".article-cover, .body-photo img, .photo-item img").forEach(function (img) {
+      if (img.closest("a")) return; // 本身是連結的照片照原本的連結走
+      var figure = img.closest("figure");
+      var caption = figure && figure.querySelector("figcaption");
+      var index = shots.length;
+      var button = el("button", { type: "button", class: "zoom", "aria-label": "放大第 " + (index + 1) + " 張照片" });
+      img.parentNode.insertBefore(button, img);
+      button.appendChild(img);
+      if (img.classList.contains("article-cover")) {
+        img.classList.remove("article-cover");
+        button.classList.add("article-cover");
+      }
+      button.addEventListener("click", function () { open(index, button); });
+      shots.push({ src: img.currentSrc || img.src, caption: caption ? caption.textContent : "" });
+    });
+    if (!shots.length) return;
+
+    var image = el("img", { class: "lb-image", alt: "" });
+    var caption = el("p", { class: "lb-caption" });
+    var count = el("p", { class: "lb-count", "aria-live": "polite" });
+    var prev = el("button", { type: "button", class: "lb-nav lb-prev", "aria-label": "上一張" }, [el("span", { "aria-hidden": "true", text: "‹" })]);
+    var next = el("button", { type: "button", class: "lb-nav lb-next", "aria-label": "下一張" }, [el("span", { "aria-hidden": "true", text: "›" })]);
+    var close = el("button", { type: "button", class: "lb-close", "aria-label": "關閉" }, [el("span", { "aria-hidden": "true", text: "×" })]);
+    var stage = el("div", { class: "lb-stage" }, [image]);
+    var dialog = el("dialog", { class: "lightbox", "aria-label": "照片" }, [
+      close, prev, stage, next,
+      el("div", { class: "lb-info" }, [count, caption])
+    ]);
+    document.body.appendChild(dialog);
+
+    var current = 0;
+    var opener = null;
+    function show(index) {
+      current = (index + shots.length) % shots.length;
+      image.src = shots[current].src;
+      image.alt = shots[current].caption || "文章照片";
+      caption.textContent = shots[current].caption;
+      count.textContent = (current + 1) + " / " + shots.length;
+    }
+    function open(index, from) {
+      opener = from;
+      show(index);
+      prev.hidden = next.hidden = shots.length < 2;
+      dialog.showModal();
+      close.focus();
+      // 手機按返回鍵時關掉大圖，而不是離開文章。
+      history.pushState({ lightbox: true }, "");
+    }
+    function shut() { if (dialog.open) dialog.close(); }
+
+    prev.addEventListener("click", function () { show(current - 1); });
+    next.addEventListener("click", function () { show(current + 1); });
+    close.addEventListener("click", shut);
+    dialog.addEventListener("click", function (event) {
+      if (event.target === dialog || event.target === stage) shut();
+    });
+    dialog.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowLeft") show(current - 1);
+      if (event.key === "ArrowRight") show(current + 1);
+    });
+    dialog.addEventListener("close", function () {
+      if (history.state && history.state.lightbox) history.back();
+      if (opener) opener.focus();
+    });
+    window.addEventListener("popstate", shut);
+
+    var startX = null;
+    stage.addEventListener("touchstart", function (event) { startX = event.touches[0].clientX; }, { passive: true });
+    stage.addEventListener("touchend", function (event) {
+      if (startX === null) return;
+      var dx = event.changedTouches[0].clientX - startX;
+      startX = null;
+      if (Math.abs(dx) > 50 && shots.length > 1) show(current + (dx < 0 ? 1 : -1));
+    });
+  }
+
   function renderArticle() {
     var target = document.getElementById("article");
     // 分享頁是 news/<id>/，舊連結是 article.html?id=<id>，兩種都支援。
@@ -285,6 +364,7 @@
         // 讀完文章的人在頁面底部，這裡也放一個返回列表。
         el("a", { class: "back-bottom", href: "news.html", text: "← 返回單元首頁" })
       ]);
+      setupLightbox(target);
     }, function () {
       replace(target, [S.statusMessage(LOAD_ERROR)]);
     });

@@ -2971,6 +2971,84 @@ html:has(.sub-nav) { scroll-padding-top: 150px; }
   object-fit: cover;
 }
 
+/* 文章照片可以點開放大。 */
+.zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.zoom:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.zoom img { display: block; width: 100%; height: auto; margin: 0; }
+.article-body .zoom { margin: 1.5em 0; }
+.article-body .body-photo .zoom { margin: 0; }
+.photo-group-images > .photo-item:only-child .zoom img { width: auto; max-width: 100%; max-height: 85vh; margin-inline: auto; aspect-ratio: auto; }
+
+.lightbox {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(20, 25, 31, .97); /* --navy-deep */
+  color: var(--white);
+  overscroll-behavior: contain;
+}
+
+.lightbox[open] {
+  display: grid;
+  grid-template: "close close close" auto "prev stage next" minmax(0, 1fr) "info info info" auto / 64px minmax(0, 1fr) 64px;
+}
+
+.lightbox::backdrop { background: transparent; }
+
+.lb-stage { grid-area: stage; display: grid; place-items: center; min-height: 0; padding: 8px 0; touch-action: pan-y; }
+.lb-image { max-width: 100%; max-height: 100%; object-fit: contain; user-select: none; }
+
+.lb-close, .lb-nav {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .12);
+  color: var(--white);
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color .15s;
+}
+
+.lb-close:hover, .lb-nav:hover { background: rgba(255, 255, 255, .24); }
+.lb-close:focus-visible, .lb-nav:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.lb-close { grid-area: close; justify-self: end; margin: 12px 12px 0 0; }
+.lb-prev { grid-area: prev; justify-self: center; align-self: center; }
+.lb-next { grid-area: next; justify-self: center; align-self: center; }
+.lb-nav[hidden] { display: none; }
+
+.lb-info { grid-area: info; display: flex; gap: 16px; align-items: baseline; max-width: 860px; width: 100%; margin: 0 auto; padding: 12px var(--gutter) 24px; }
+.lb-count { flex: none; color: var(--gold); font-family: var(--display); font-size: 15px; letter-spacing: .04em; }
+.lb-caption { color: rgba(255, 255, 255, .85); font-size: 15px; line-height: 1.7; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox[open] { animation: lb-in .18s ease-out; }
+}
+
+@keyframes lb-in { from { opacity: 0; } }
+
+@media (max-width: 640px) {
+  .lightbox[open] { grid-template: "close" auto "stage" minmax(0, 1fr) "info" auto / minmax(0, 1fr); }
+  .lb-nav { display: none; }
+  .lb-info { flex-direction: column; gap: 4px; }
+}
+
 /* 照片左下角的編號，整篇文章連續編號。 */
 .gallery { counter-reset: photo; }
 
