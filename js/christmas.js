@@ -282,7 +282,7 @@
         zone("v-lawn", "草皮區（近C棟）", [el("span", { class: "v-ctrl", text: "控台" })]),
         zone("v-p", "P 管制區域")
       ]),
-      hasTruck ? el("p", { class: "venue-note" }, [el("span", { class: "venue-key" }, [icon("truck"), "是餐車"])]) : null
+      hasTruck ? el("p", { class: "venue-note" }, [el("span", { class: "venue-key" }, [icon("truck"), "餐車"])]) : null
     ];
   }
 
@@ -293,6 +293,7 @@
     var groups = [];
     booths.forEach(function (booth) { if (groups.indexOf(booth.group) < 0) groups.push(booth.group); });
     var placed = booths.some(function (b) { return b.spot; });
+    var trucks = booths.filter(function (b) { return b.truck; }).length;
 
     return section("booths", "攤位", venueMap(booths).concat([
       el("div", { class: "market-groups" }, groups.map(function (group) {
@@ -304,9 +305,7 @@
       }))
     ]), {
       tone: "paper",
-      lead: placed
-        ? "共 " + booths.length + " 攤，從舞台排到入口。點配置圖上的編號會跳到那一攤的介紹，點攤位名稱可以看照片和完整介紹。"
-        : "共 " + booths.length + " 攤，點攤位名稱可以看照片和完整介紹。",
+      lead: (placed ? "沿著林蔭大道，從舞台一路排到圓環，" : "今年") + "一共 " + booths.length + " 攤" + (trucks ? "，其中 " + trucks + " 台是餐車。" : "。"),
       sticker: { cls: "sticker-wave", src: "assets/images/christmas/mascot-wave.webp", w: "360", h: "602" }
     });
   }
