@@ -2961,6 +2961,9 @@ html:has(.sub-nav) { scroll-padding-top: 150px; }
 
 .photo-group-images:has(> .photo-item:only-child) { grid-template-columns: 1fr; }
 
+/* 單張照片照原比例顯示，全景照才不會被裁掉。 */
+.photo-group-images > .photo-item:only-child img { width: auto; max-width: 100%; max-height: 85vh; margin-inline: auto; aspect-ratio: auto; }
+
 .photo-group-images img {
   display: block;
   width: 100%;
