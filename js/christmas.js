@@ -94,7 +94,7 @@
       var parts = info.place.trim().split(/\s+/);
       var main = parts.pop();
       var place = card("band-place", main, parts.join(" "));
-      place.appendChild(el("a", { class: "band-map", href: info.mapUrl || MAP_FALLBACK, target: "_blank", rel: "noopener", text: "看地圖" }));
+      place.appendChild(el("a", { class: "band-map", href: info.mapUrl || MAP_FALLBACK, target: "_blank", rel: "noopener", text: "查看地圖" }));
       band.appendChild(place);
     }
     if (day) {
@@ -122,11 +122,11 @@
       var now = Date.now();
       box.textContent = "";
       if (now >= closes) {
-        box.appendChild(el("p", { class: "tiles-note", text: "今年的市集圓滿落幕，明年見！" }));
+        box.appendChild(el("p", { class: "tiles-note", text: "本屆聖誕市集已圓滿落幕，感謝各位蒞臨。" }));
         return false;
       }
       if (now >= opens) {
-        box.appendChild(el("p", { class: "tiles-note", text: "市集進行中，快來林蔭大道！" }));
+        box.appendChild(el("p", { class: "tiles-note", text: "市集進行中，歡迎蒞臨林蔭大道。" }));
         return true;
       }
       var s = Math.floor((opens - now) / 1000);
@@ -222,7 +222,7 @@
     var links = [];
     if (booth.instagram) links.push(igButton(booth.instagram));
     if (booth.spot) {
-      var find = el("button", { type: "button", class: "find", text: "在配置圖上找" });
+      var find = el("button", { type: "button", class: "find", text: "查看配置位置" });
       find.addEventListener("click", function () { jumpTo("spot-" + booth.number); });
       links.push(find);
     }
@@ -255,7 +255,7 @@
         row.appendChild(el("li", { class: "v-cell is-gap", text: "通道" }));
         continue;
       }
-      var cell = el("button", { type: "button", class: "v-stall", id: "spot-" + booth.number, title: booth.name, "aria-label": pad(booth.number) + " " + booth.name + "，看攤位介紹" }, [
+      var cell = el("button", { type: "button", class: "v-stall", id: "spot-" + booth.number, title: booth.name, "aria-label": pad(booth.number) + " " + booth.name + "，查看攤位介紹" }, [
         el("span", { class: "v-no", text: pad(booth.number) }),
         el("span", { class: "v-name", text: booth.name }),
         booth.truck ? icon("truck") : null
@@ -263,7 +263,7 @@
       cell.addEventListener("click", jumpTo.bind(null, "stall-" + booth.number));
       row.appendChild(el("li", { class: booth.truck ? "v-cell is-truck" : "v-cell" }, [cell]));
     }
-    if (!slots) row.appendChild(el("li", { class: "v-cell is-soon", text: "攤位位置即將公布" }));
+    if (!slots) row.appendChild(el("li", { class: "v-cell is-soon", text: "攤位配置將另行公布" }));
 
     function zone(cls, text, extra) {
       return el("div", { class: "v-zone " + cls }, [el("span", { text: text })].concat(extra || []));
@@ -288,7 +288,7 @@
 
   function renderMarket(booths) {
     if (!booths.length) {
-      return section("booths", "攤位", [el("p", { class: "soon", text: "攤位名單整理中，公布後會放在這裡。" })], { tone: "paper" });
+      return section("booths", "攤位", [el("p", { class: "soon", text: "攤位名單確認後將於此公布。" })], { tone: "paper" });
     }
     var groups = [];
     booths.forEach(function (booth) { if (groups.indexOf(booth.group) < 0) groups.push(booth.group); });
@@ -305,7 +305,7 @@
       }))
     ]), {
       tone: "paper",
-      lead: (placed ? "沿著林蔭大道，從舞台一路排到圓環，" : "今年") + "一共 " + booths.length + " 攤" + (trucks ? "，其中 " + trucks + " 台是餐車。" : "。"),
+      lead: "本屆市集共設 " + booths.length + " 個攤位" + (trucks ? "（含 " + trucks + " 輛餐車）" : "") + (placed ? "，沿林蔭大道由舞台側排列至圓環。" : "。"),
       sticker: { cls: "sticker-wave", src: "assets/images/christmas/mascot-wave.webp", w: "360", h: "602" }
     });
   }
@@ -336,7 +336,7 @@
     }
     if (challenge.prize) {
       children.push(el("div", { class: "prize" }, [icon("gift"), el("div", {}, [
-        el("p", { class: "prize-label", text: "集滿可以獲得" })
+        el("p", { class: "prize-label", text: "集滿可兌換" })
       ].concat(paragraphs(challenge.prize)))]));
     }
     return section("challenge", "闖關集章", children, { tone: "red" });
@@ -354,7 +354,7 @@
         el("ul", { class: "gallery" }, year.photos.map(function (src) {
           return el("li", {}, [el("img", { src: src, alt: year.title + " 活動照片", loading: "lazy" })]);
         })),
-        year.link ? el("p", { class: "gallery-more" }, [el("a", { class: "button", href: year.link, text: "看 " + (year.year || "") + " 活動報導" })]) : null
+        year.link ? el("p", { class: "gallery-more" }, [el("a", { class: "button", href: year.link, text: "閱讀 " + (year.year || "") + " 活動報導" })]) : null
       ]);
     }), { tone: "green" });
   }
@@ -396,6 +396,6 @@
     console.error("無法載入聖誕市集資料", err);
     var target = document.getElementById("sections");
     target.textContent = "";
-    target.appendChild(el("p", { class: "status", role: "status", text: "活動資料暫時載入不了，請稍後重新整理。" }));
+    target.appendChild(el("p", { class: "status", role: "status", text: "活動資料暫時無法載入，請稍後重新整理頁面。" }));
   });
 })();
